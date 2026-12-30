@@ -1,0 +1,1269 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本・冬日物語 | Sherry's Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #F8F1D9;
+  --paper-dark: #F0E7CE;
+  --paper-light: #FDF9EC;
+  --ink: #39372F;
+  --muted: #8B8273;
+  --red: #A65E49;
+  --indigo: #4B5B6E;
+  --snow-tint: rgba(75, 91, 110, .22);
+  --line: #DED3B9;
+  --shadow: rgba(70, 54, 32, .13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif TC", serif;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* 全螢幕飄雪畫布 */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 250;
+}
+
+/* 導覽列 */
+.site-header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(248,241,217,.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-size: 21px;
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.brand small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.nav a {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav a:hover,
+.nav a.active { color: var(--indigo); }
+
+.snow-toggle {
+  padding: 6px 12px;
+  border: 1px solid var(--indigo);
+  background: var(--paper-light);
+  color: var(--indigo);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.snow-toggle.active {
+  background: var(--indigo);
+  color: var(--paper-light);
+}
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+}
+
+/* 共用容器與元件 */
+.wrap {
+  width: min(1100px, 86%);
+  margin: auto;
+}
+
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--indigo);
+}
+
+.section-title {
+  font-size: clamp(27px, 4vw, 43px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1.5;
+}
+
+.tape {
+  width: 78px;
+  height: 24px;
+  background: var(--snow-tint);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 3;
+}
+
+.film-label {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* 內頁封面 */
+.page-cover {
+  min-height: 350px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.page-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(25,30,38,.32),rgba(25,30,38,.5));
+  z-index: 1;
+}
+
+.page-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.12) saturate(.78);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cover-content .cover-number {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.cover-content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(45px, 7vw, 75px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin: 12px 0;
+}
+
+.cover-content p {
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+.content { padding: 80px 0 100px; }
+
+.page-intro {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.page-intro p {
+  max-width: 600px;
+  margin: 15px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.4;
+}
+
+/* 新增：冬日氣溫與穿搭紀錄儀（Temperature Gauge） */
+.temp-section {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 42px 38px;
+  margin-bottom: 85px;
+  box-shadow: 0 10px 26px var(--shadow);
+  position: relative;
+}
+
+.temp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.unit-switch {
+  display: inline-flex;
+  border: 1px solid var(--indigo);
+}
+
+.unit-btn {
+  padding: 6px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--indigo);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .25s;
+}
+
+.unit-btn.active {
+  background: var(--indigo);
+  color: var(--paper-light);
+}
+
+.temp-cities {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.city-temp-btn {
+  padding: 14px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-align: center;
+  transition: .3s;
+}
+
+.city-temp-btn span {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.city-temp-btn strong {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+}
+
+.city-temp-btn.active,
+.city-temp-btn:hover {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.city-temp-btn.active span,
+.city-temp-btn.active strong,
+.city-temp-btn:hover span,
+.city-temp-btn:hover strong {
+  color: var(--paper-light);
+}
+
+.temp-display {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 36px;
+  align-items: center;
+  background: var(--paper);
+  padding: 28px 32px;
+  border: 1px dashed var(--indigo);
+}
+
+.temp-readout {
+  text-align: center;
+  border-right: 1px solid var(--line);
+  padding-right: 24px;
+}
+
+.temp-big {
+  font-family: "Playfair Display", serif;
+  font-size: 52px;
+  color: var(--indigo);
+  line-height: 1.1;
+}
+
+.temp-feels {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--red);
+  margin-top: 10px;
+}
+
+.temp-bar-wrap {
+  margin-top: 14px;
+  background: var(--line);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.temp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4B5B6E, #A65E49);
+  width: 25%;
+  transition: width .4s ease;
+}
+
+.temp-info h4 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.temp-info p {
+  font-size: 13px;
+  line-height: 2.3;
+  color: var(--muted);
+}
+
+.temp-outfit-tag {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 12px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+/* 御朱印帳風・四日冬日巡禮 */
+.goshuin-section {
+  margin-bottom: 90px;
+}
+
+.goshuin-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.goshuin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+}
+
+.goshuin-card {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 28px;
+  box-shadow: 0 10px 26px var(--shadow);
+  position: relative;
+  transition: .35s;
+}
+
+.goshuin-card:hover {
+  transform: translateY(-5px);
+}
+
+.hanko-seal {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--red);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  letter-spacing: 1px;
+  background: rgba(253, 249, 236, .92);
+  transform: rotate(6deg);
+  z-index: 4;
+}
+
+.goshuin-photo {
+  height: 220px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  cursor: zoom-in;
+  border: 1px solid var(--line);
+}
+
+.goshuin-photo img {
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.12) saturate(.8);
+  transition: .4s;
+}
+
+.goshuin-photo:hover img {
+  transform: scale(1.06);
+}
+
+.goshuin-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.goshuin-date {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  color: var(--indigo);
+}
+
+.goshuin-date small {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+/* 卡片內氣溫徽章 */
+.card-temp-pill {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--indigo);
+}
+
+.goshuin-card h3 {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.goshuin-route {
+  font-size: 12px;
+  color: var(--red);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.goshuin-card p {
+  font-size: 13px;
+  line-height: 2.3;
+  color: var(--muted);
+}
+
+/* 冬日繪馬與紀念小物互動板 */
+.ema-section {
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  padding: 50px 40px;
+  margin-bottom: 85px;
+  position: relative;
+  text-align: center;
+}
+
+.ema-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 820px;
+  margin: 34px auto 28px;
+}
+
+.ema-plaque {
+  background: #EFE4C8;
+  border: 1px solid #CBB994;
+  padding: 26px 18px 22px;
+  clip-path: polygon(50% 0%, 100% 22%, 100% 100%, 0% 100%, 0% 22%);
+  box-shadow: 0 6px 16px rgba(70, 54, 32, .12);
+  transition: .3s;
+  position: relative;
+}
+
+.ema-plaque::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  margin: 0 auto 14px;
+}
+
+.ema-plaque:hover,
+.ema-plaque.active {
+  background: var(--paper-light);
+  transform: translateY(-5px);
+}
+
+.ema-plaque span {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--indigo);
+  margin-bottom: 6px;
+}
+
+.ema-plaque strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+
+.ema-note-box {
+  max-width: 660px;
+  margin: auto;
+  background: var(--paper-light);
+  padding: 24px 28px;
+  border-left: 3px solid var(--red);
+  text-align: left;
+}
+
+.ema-note-box small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--indigo);
+  margin-bottom: 6px;
+}
+
+.ema-note-box p {
+  font-size: 13px;
+  line-height: 2.3;
+  color: var(--ink);
+}
+
+/* 底片牆 */
+.film-section { margin-top: 85px; }
+
+.film-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.film-strip {
+  background: #292822;
+  padding: 22px 12px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  position: relative;
+}
+
+.film-strip::before,
+.film-strip::after {
+  content: "▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  color: #e7dfce;
+  font-size: 12px;
+  letter-spacing: 5px;
+  white-space: nowrap;
+  line-height: 12px;
+}
+
+.film-strip::before { top: 4px; }
+.film-strip::after { bottom: 4px; }
+
+.film-frame {
+  flex: 0 0 220px;
+  height: 155px;
+  margin: 8px 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  border: 3px solid #292822;
+}
+
+.film-frame img {
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.15) saturate(.78);
+  transition: .4s;
+}
+
+.film-frame:hover img { transform: scale(1.08); }
+
+/* 網頁內直接播放影片區塊 */
+.video-player-section {
+  margin-top: 85px;
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  padding: 45px 40px;
+  box-shadow: 0 10px 26px var(--shadow);
+  position: relative;
+}
+
+.video-player-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.video-player-header p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+.video-frame-box {
+  max-width: 820px;
+  margin: auto;
+  background: var(--paper-light);
+  padding: 14px 14px 24px;
+  box-shadow: 0 12px 30px rgba(41, 40, 34, .18);
+  position: relative;
+}
+
+.video-frame-box video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #1e1d19;
+  object-fit: cover;
+}
+
+.video-frame-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding: 0 4px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* 手帳文字 */
+.memory-note {
+  position: relative;
+  background: #EDE3C9;
+  padding: 35px;
+  margin-top: 75px;
+  transform: rotate(-.5deg);
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+.memory-note p {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 20px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.memory-note small {
+  display: block;
+  text-align: center;
+  font-family: "DM Mono", monospace;
+  color: var(--indigo);
+  margin-top: 15px;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 回首頁按鈕 */
+.back-home-wrap {
+  margin-top: 65px;
+  text-align: center;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 34px;
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  box-shadow: 0 6px 18px var(--shadow);
+  transition: .3s;
+}
+
+.back-home-btn:hover {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: var(--paper-light);
+  transform: translateY(-3px);
+}
+
+/* 照片放大 Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(22,21,18,.92);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: min(850px, 90vw);
+  max-height: 85vh;
+  object-fit: contain;
+  border: 12px solid var(--paper-light);
+  border-bottom-width: 35px;
+}
+
+.lightbox button {
+  position: absolute;
+  right: 35px;
+  top: 25px;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 35px;
+}
+
+/* 頁尾 */
+footer {
+  padding: 35px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 手機版響應式設計 */
+@media(max-width: 900px) {
+  .site-header { padding: 0 5%; }
+  .menu-button { display: block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav.show { display: flex; }
+
+  .temp-cities { grid-template-columns: repeat(2, 1fr); }
+  .temp-display { grid-template-columns: 1fr; gap: 22px; }
+  .temp-readout { border-right: 0; border-bottom: 1px solid var(--line); padding-right: 0; padding-bottom: 18px; }
+  .goshuin-grid { grid-template-columns: 1fr; }
+  .ema-board { grid-template-columns: 1fr; max-width: 340px; }
+}
+
+@media(max-width: 560px) {
+  .wrap { width: 89%; }
+  .brand { font-size: 18px; }
+  .page-cover { min-height: 270px; }
+  .content { padding: 55px 0 70px; }
+  .temp-section { padding: 28px 20px; }
+  .temp-display { padding: 20px 18px; }
+  .goshuin-card { padding: 22px 18px; }
+  .ema-section { padding: 36px 20px; }
+  .video-player-section { padding: 34px 18px; }
+  .video-frame-box { padding: 10px 10px 18px; }
+  .video-frame-footer { flex-direction: column; gap: 6px; text-align: center; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 下雪特效畫布 -->
+<canvas id="snow-canvas"></canvas>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    Sherry's Strolling Diary
+    <small>TRAVEL JOURNAL</small>
+  </a>
+
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="recommend.html">LINK</a>
+    <a href="tainan.html">台南</a>
+    <a href="yilan.html">宜蘭</a>
+    <a href="penghu.html">澎湖</a>
+    <a href="japan.html" class="active">日本</a>
+    <a href="swiss.html">瑞士</a>
+    <button class="snow-toggle active" id="snow-btn" onclick="toggleSnow()">❄ SNOW ON</button>
+  </nav>
+</header>
+
+<!-- 日本頁面內容 -->
+<main id="japan">
+  <div class="page-cover">
+    <img src="images/japan_0.jpg" alt="Japan">
+    <div class="cover-content">
+      <div class="cover-number">ROLL NO. 004 / JAPAN</div>
+      <h1>Japan</h1>
+      <p>日本・冬日物語</p>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <div class="page-intro">
+      <div class="eyebrow">A WINTER JOURNEY IN JAPAN</div>
+      <h2 class="section-title">日本・冬日物語</h2>
+      <p>走過日本的街道、庭園與山村，將冬日裡遇見的風景，一張張收進旅行相簿。</p>
+    </div>
+
+    <!-- 新增：冬日氣溫與穿搭紀錄功能 -->
+    <section class="temp-section">
+      <div class="tape"></div>
+      <div class="temp-header">
+        <div>
+          <div class="eyebrow">WINTER TEMPERATURE LOG / FEB</div>
+          <h2 class="section-title" style="font-size: clamp(22px, 3vw, 32px);">冬日旅途氣溫紀錄</h2>
+        </div>
+
+        <div class="unit-switch">
+          <button class="unit-btn active" id="btn-c" onclick="setTempUnit('C')">°C 攝氏</button>
+          <button class="unit-btn" id="btn-f" onclick="setTempUnit('F')">°F 華氏</button>
+        </div>
+      </div>
+
+      <div class="temp-cities">
+        <button class="city-temp-btn active" onclick="selectCityTemp(0, this)">
+          <span>Day 01</span>
+          <strong>白川鄉・郡上</strong>
+        </button>
+        <button class="city-temp-btn" onclick="selectCityTemp(1, this)">
+          <span>Day 02</span>
+          <strong>金澤・庄川峽</strong>
+        </button>
+        <button class="city-temp-btn" onclick="selectCityTemp(2, this)">
+          <span>Day 03</span>
+          <strong>飛驒高山</strong>
+        </button>
+        <button class="city-temp-btn" onclick="selectCityTemp(3, this)">
+          <span>Day 04</span>
+          <strong>名古屋・常滑</strong>
+        </button>
+      </div>
+
+      <div class="temp-display">
+        <div class="temp-readout">
+          <div class="temp-big" id="temp-main">-3°C</div>
+          <div class="temp-feels" id="temp-feels">FEELS LIKE -7°C / 飄雪</div>
+          <div class="temp-bar-wrap">
+            <div class="temp-bar-fill" id="temp-bar" style="width: 22%;"></div>
+          </div>
+        </div>
+
+        <div class="temp-info">
+          <h4 id="temp-title">白川鄉合掌村・銀白雪國</h4>
+          <p id="temp-desc">山區氣溫低於零度，屋頂與步道都覆蓋著蓬鬆白雪，空氣乾冷清新，走在雪地裡格外安靜。</p>
+          <div class="temp-outfit-tag" id="temp-outfit">🧣 穿搭筆記：發熱衣 ＋ 厚毛衣 ＋ 防風羽絨外套 ＋ 防滑雪靴</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 御朱印帳風・四日冬日巡禮 -->
+    <section class="goshuin-section">
+      <div class="goshuin-header">
+        <div class="eyebrow">GOSHUINCHO STAMPBOOK / 02.04—02.07</div>
+        <h2 class="section-title">冬日巡禮御朱印帳</h2>
+      </div>
+
+      <div class="goshuin-grid">
+        <!-- 02.04 -->
+        <article class="goshuin-card">
+          <div class="hanko-seal">白川<br>合掌</div>
+          <div class="goshuin-photo" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/japan_1.jpg" alt="白川鄉合掌村雪景">
+          </div>
+          <div class="goshuin-meta-row">
+            <div class="goshuin-date"><small>DAY 01 / GIFU</small></div>
+            <div class="card-temp-pill">❄ -3°C / 積雪</div>
+          </div>
+          <h3>傳統街道與合掌村</h3>
+          <div class="goshuin-route">郡上八幡 → 白鳥舞 → 白川鄉合掌村</div>
+          <p>從古色古香的郡上八幡街道出發，認識傳統白鳥舞文化，走進白雪覆蓋屋頂的白川鄉合掌村，感受日本冬日童話般的氛圍。</p>
+        </article>
+
+        <!-- 02.05 -->
+        <article class="goshuin-card">
+          <div class="hanko-seal">金澤<br>名園</div>
+          <div class="goshuin-photo" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/japan_2.jpg" alt="兼六園冬日庭園">
+          </div>
+          <div class="goshuin-meta-row">
+            <div class="goshuin-date"><small>DAY 02 / ISHIKAWA &amp; TOYAMA</small></div>
+            <div class="card-temp-pill">❄ 1°C / 濕冷微雪</div>
+          </div>
+          <h3>庭園、購物與峽谷風光</h3>
+          <div class="goshuin-route">兼六園 → 小矢部三井 Outlets → 庄川峽遊覽船</div>
+          <p>漫步在雪吊松樹點綴的兼六園，午後前往小矢部三井 Outlets 享受購物時光，最後搭乘庄川峽遊覽船靜靜欣賞雪白峽谷。</p>
+        </article>
+
+        <!-- 02.06 -->
+        <article class="goshuin-card">
+          <div class="hanko-seal">飛驒<br>高山</div>
+          <div class="goshuin-photo" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/japan_3.jpg" alt="飛驒高山上三之町">
+          </div>
+          <div class="goshuin-meta-row">
+            <div class="goshuin-date"><small>DAY 03 / TAKAYAMA</small></div>
+            <div class="card-temp-pill">❄ -2°C / 晴冷</div>
+          </div>
+          <h3>漫步高山老街</h3>
+          <div class="goshuin-route">飛驒高山上三之町 → 牧歌之里</div>
+          <p>走訪木造町家林立的上三之町老街，品嚐熱騰騰的飛驒牛小吃，再到銀白色的牧歌之里，感受不同地區的冬日生活文化。</p>
+        </article>
+
+        <!-- 02.07 -->
+        <article class="goshuin-card">
+          <div class="hanko-seal">尾張<br>名城</div>
+          <div class="goshuin-photo" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="images/japan_4.jpg" alt="名古屋城">
+          </div>
+          <div class="goshuin-meta-row">
+            <div class="goshuin-date"><small>DAY 04 / AICHI</small></div>
+            <div class="card-temp-pill">☀ 6°C / 冬陽微風</div>
+          </div>
+          <h3>名古屋的最後巡禮</h3>
+          <div class="goshuin-route">名古屋城 → 蝦仙貝之里 → 常滑永旺夢樂城</div>
+          <p>以氣勢莊嚴的名古屋城展開最後一天，在蝦仙貝之里試吃挑選伴手禮，最後到常滑永旺夢樂城逛街，為旅程留下滿滿回憶。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 冬日繪馬與紀念小物互動板 -->
+    <section class="ema-section">
+      <div class="tape"></div>
+      <div class="eyebrow">WINTER EMA &amp; SOUVENIR NOTES</div>
+      <h2 class="section-title">冬日繪馬小筆記</h2>
+
+      <div class="ema-board">
+        <button class="ema-plaque active" onclick="showEma(0, this)">
+          <span>EMA 01 / CULTURE</span>
+          <strong>白川鄉雪景</strong>
+        </button>
+        <button class="ema-plaque" onclick="showEma(1, this)">
+          <span>EMA 02 / SCENERY</span>
+          <strong>庄川峽遊船</strong>
+        </button>
+        <button class="ema-plaque" onclick="showEma(2, this)">
+          <span>EMA 03 / SOUVENIR</span>
+          <strong>蝦仙貝之里</strong>
+        </button>
+      </div>
+
+      <div class="ema-note-box">
+        <small id="ema-title">MEMORY 01 — SHIRAKAWA-GO</small>
+        <p id="ema-desc">親眼看見合掌造屋頂積滿厚厚的白雪時，冷空氣裡呼出的白霧都變得很浪漫，像是走進明信片裡的畫面。</p>
+      </div>
+    </section>
+
+    <!-- 底片牆 -->
+    <div class="film-section">
+      <div class="film-heading">
+        <div>
+          <div class="eyebrow">DEVELOPED MEMORIES</div>
+          <h2 class="section-title">Film Gallery</h2>
+        </div>
+        <div class="film-label">35MM / 001—003</div>
+      </div>
+
+      <div class="film-strip">
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="images/japan_5.jpg" alt="Japan travel photo 1">
+        </div>
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="images/japan_6.jpg" alt="Japan travel photo 2">
+        </div>
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="images/japan_7.jpg" alt="Japan travel photo 3">
+        </div>
+      </div>
+    </div> 
+
+    <!-- 手帳結語 -->
+    <div class="memory-note">
+      <div class="tape"></div>
+      <p>“Winter scenery possesses a quiet beauty that makes one want to hold onto every single moment.”</p>
+      <small>NOTES FROM MY JOURNEY — JAPAN</small>
+    </div>
+
+    <!-- 回首頁功能按鈕 -->
+    <div class="back-home-wrap">
+      <a class="back-home-btn" href="index.html">← BACK TO HOME</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Sherry's Strolling Diary</span>
+  <span>MADE OF LITTLE MEMORIES.</span>
+  <span>© 2026</span>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button aria-label="關閉" onclick="closeLightbox()">×</button>
+  <img id="lightbox-image" src="" alt="旅行照片">
+</div>
+
+<script>
+/* 1. 冬日氣溫與單位切換功能 */
+const cityTemps = [
+  {
+    c: -3,
+    feelsC: -7,
+    weather: "飄雪",
+    bar: "22%",
+    title: "白川鄉合掌村・銀白雪國",
+    desc: "山區氣溫低於零度，屋頂與步道都覆蓋著蓬鬆白雪，空氣乾冷清新，走在雪地裡格外安靜。",
+    outfit: "🧣 穿搭筆記：發熱衣 ＋ 厚毛衣 ＋ 防風羽絨外套 ＋ 防滑雪靴"
+  },
+  {
+    c: 1,
+    feelsC: -2,
+    weather: "濕冷微雪",
+    bar: "38%",
+    title: "金澤兼六園・庄川峽遊覽船",
+    desc: "北陸靠海濕度較高，體感比實際溫度更冷一些，搭乘遊覽船賞雪景時海風與山風特別有冬日感。",
+    outfit: "🧤 穿搭筆記：高領針織 ＋ 防水大衣 ＋ 手套與毛帽"
+  },
+  {
+    c: -2,
+    feelsC: -5,
+    weather: "晴冷",
+    bar: "28%",
+    title: "飛驒高山上三之町・牧歌之里",
+    desc: "早晨與傍晚氣溫偏低，中午陽光露臉時走在木造老街非常舒服，剛好適合來一串熱呼呼的飛驒牛。",
+    outfit: "🧥 穿搭筆記：洋蔥式穿法 ＋ 圍巾 ＋ 暖暖包"
+  },
+  {
+    c: 6,
+    feelsC: 4,
+    weather: "冬陽微風",
+    bar: "62%",
+    title: "名古屋城・常滑市區巡禮",
+    desc: "回到市區後氣溫明顯回升，白天有溫暖的冬日陽光，逛街與散步都很輕鬆愜意。",
+    outfit: "👟 穿搭筆記：薄長袖 ＋ 毛呢大衣 ＋ 好走的休閒鞋"
+  }
+];
+
+let currentCityIndex = 0;
+let currentUnit = "C";
+
+function toFahrenheit(c) {
+  return Math.round((c * 9) / 5 + 32);
+}
+
+function renderTempCard() {
+  const data = cityTemps[currentCityIndex];
+  const tempVal = currentUnit === "C" ? `${data.c}°C` : `${toFahrenheit(data.c)}°F`;
+  const feelsVal = currentUnit === "C" ? `${data.feelsC}°C` : `${toFahrenheit(data.feelsC)}°F`;
+
+  document.getElementById("temp-main").textContent = tempVal;
+  document.getElementById("temp-feels").textContent = `FEELS LIKE ${feelsVal} / ${data.weather}`;
+  document.getElementById("temp-bar").style.width = data.bar;
+  document.getElementById("temp-title").textContent = data.title;
+  document.getElementById("temp-desc").textContent = data.desc;
+  document.getElementById("temp-outfit").textContent = data.outfit;
+}
+
+function selectCityTemp(index, btn) {
+  currentCityIndex = index;
+  document.querySelectorAll(".city-temp-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTempCard();
+}
+
+function setTempUnit(unit) {
+  currentUnit = unit;
+  document.getElementById("btn-c").classList.toggle("active", unit === "C");
+  document.getElementById("btn-f").classList.toggle("active", unit === "F");
+  renderTempCard();
+}
+
+/* 2. 繪馬小筆記切換 */
+const emaNotes = [
+  {
+    title: "MEMORY 01 — SHIRAKAWA-GO",
+    desc: "親眼看見合掌造屋頂積滿厚厚的白雪時，冷空氣裡呼出的白霧都變得很浪漫，像是走進明信片裡的畫面。"
+  },
+  {
+    title: "MEMORY 02 — SHOGAWA GORGE CRUISE",
+    desc: "遊覽船緩緩駛過覆滿白雪的兩岸山壁，水面平靜得像一面鏡子，整趟航程安靜又療癒。"
+  },
+  {
+    title: "MEMORY 03 — EBISENBEI NO SATO",
+    desc: "在蝦仙貝之里一邊喝熱咖啡、一邊試吃各種口味的仙貝，挑了滿滿一袋伴手禮準備帶回家分享。"
+  }
+];
+
+function showEma(index, btn) {
+  document.querySelectorAll(".ema-plaque").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("ema-title").textContent = emaNotes[index].title;
+  document.getElementById("ema-desc").textContent = emaNotes[index].desc;
+}
+
+/* 3. 下雪特效 Canvas 動畫 */
+const canvas = document.getElementById("snow-canvas");
+const ctx = canvas.getContext("2d");
+let snowActive = true;
+let snowflakes = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createSnowflakes() {
+  const count = window.innerWidth < 600 ? 45 : 80;
+  snowflakes = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 3.2 + 1.2,
+    speedY: Math.random() * 1.1 + 0.4,
+    speedX: Math.random() * 0.6 - 0.3,
+    opacity: Math.random() * 0.55 + 0.35
+  }));
+}
+createSnowflakes();
+
+function drawSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (snowActive) {
+    snowflakes.forEach(flake => {
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+      ctx.shadowColor = "rgba(75, 91, 110, 0.35)";
+      ctx.shadowBlur = 4;
+      ctx.fill();
+
+      flake.y += flake.speedY;
+      flake.x += flake.speedX + Math.sin(flake.y * 0.01) * 0.25;
+
+      if (flake.y > canvas.height) {
+        flake.y = -5;
+        flake.x = Math.random() * canvas.width;
+      }
+      if (flake.x > canvas.width) flake.x = 0;
+      if (flake.x < 0) flake.x = canvas.width;
+    });
+  }
+  requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
+function toggleSnow() {
+  snowActive = !snowActive;
+  const btn = document.getElementById("snow-btn");
+  btn.textContent = snowActive ? "❄ SNOW ON" : "❄ SNOW OFF";
+  btn.classList.toggle("active", snowActive);
+}
+
+/* 4. 選單與照片放大功能 */
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("show");
+}
+
+function openLightbox(src) {
+  document.getElementById("lightbox-image").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLightbox();
+});
+</script>
+
+</body>
+</html>

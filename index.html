@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sherry's Strolling Diary | 旅行手帳首頁</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #F8F1D9;
+  --paper-dark: #F0E7CE;
+  --paper-light: #FDF9EC;
+  --ink: #39372F;
+  --muted: #8B8273;
+  --red: #A65E49;
+  --green: #66705C;
+  --sea: #4F6D7A;
+  --indigo: #4B5B6E;
+  --alpine: #4A6B6B;
+  --line: #DED3B9;
+  --shadow: rgba(70, 54, 32, .13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif TC", serif;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+
+/* 導覽列 */
+.site-header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(248,241,217,.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-size: 21px;
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.brand small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav a {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav a:hover,
+.nav a.active { color: var(--red); }
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+}
+
+/* =========================================
+   網頁上方：純淨照片輪播區塊 (Hero Carousel)
+   ========================================= */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 66vh, 620px);
+  overflow: hidden;
+  background: #22201B;
+  border-bottom: 1px solid var(--line);
+}
+
+.carousel-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .85s ease, visibility .85s ease;
+  display: block;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.carousel-slide::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  background: linear-gradient(transparent, rgba(25, 22, 18, .42));
+  pointer-events: none;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.12) saturate(.84);
+  transform: scale(1.04);
+  transition: transform 6s ease;
+}
+
+.carousel-slide.active img {
+  transform: scale(1);
+}
+
+/* 輪播左右切換按鈕 */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 249, 236, .55);
+  background: rgba(34, 32, 27, .35);
+  color: #FDF9EC;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+  transition: .3s;
+}
+
+.carousel-arrow:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.carousel-arrow.prev { left: 4%; }
+.carousel-arrow.next { right: 4%; }
+
+/* 輪播底部指示器與計數 */
+.carousel-controls {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.carousel-counter {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: rgba(253, 249, 236, .92);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.carousel-dot {
+  width: 28px;
+  height: 3px;
+  border: 0;
+  background: rgba(253, 249, 236, .42);
+  transition: .3s;
+}
+
+.carousel-dot.active {
+  background: #FDF9EC;
+  width: 44px;
+}
+
+/* 共用容器與元件 */
+.wrap {
+  width: min(1100px, 86%);
+  margin: auto;
+}
+
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.section-title {
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1.5;
+}
+
+.tape {
+  width: 78px;
+  height: 24px;
+  background: rgba(192,174,137,.48);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 3;
+}
+
+.content { padding: 85px 0 100px; }
+
+/* 手帳前言 */
+.journal-intro {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 75px;
+}
+
+.journal-intro p {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 2.5;
+  margin-top: 16px;
+}
+
+/* =========================================
+   五卷旅行底片收藏牆：上三張、下兩張置中對齊
+   ========================================= */
+.rolls-section {
+  margin-bottom: 90px;
+}
+
+.rolls-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 42px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rolls-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 38px 30px;
+}
+
+.roll-card {
+  width: calc((100% - 60px) / 3);
+  background: var(--paper-light);
+  padding: 14px 14px 28px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 26px var(--shadow);
+  position: relative;
+  display: block;
+  transition: .35s;
+}
+
+.roll-card:nth-child(odd) { transform: rotate(-.9deg); }
+.roll-card:nth-child(even) { transform: rotate(.9deg); }
+
+.roll-card:hover {
+  transform: translateY(-7px) rotate(0deg);
+  z-index: 4;
+}
+
+.roll-thumb {
+  height: 230px;
+  overflow: hidden;
+  background: var(--paper-dark);
+  margin-bottom: 18px;
+}
+
+.roll-thumb img {
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.14) saturate(.8);
+  transition: .45s;
+}
+
+.roll-card:hover .roll-thumb img {
+  transform: scale(1.06);
+}
+
+.roll-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.roll-card h3 {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  margin-bottom: 8px;
+}
+
+.roll-card p {
+  font-size: 12.5px;
+  line-height: 2.1;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.roll-link-text {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+/* =========================================
+   特色升級：2026 年度回顧「底片膠卷放映窗」區塊
+   ========================================= */
+.recap-video-section {
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  padding: 48px 44px;
+  margin-bottom: 85px;
+  box-shadow: 0 12px 30px var(--shadow);
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 44px;
+  align-items: center;
+  position: relative;
+}
+
+/* 復古膠卷底片框 */
+.film-reel-card {
+  display: block;
+  background: #27251F;
+  border: 1px solid #1C1A16;
+  border-radius: 6px;
+  padding: 12px 26px 14px;
+  box-shadow: 0 14px 30px rgba(39, 37, 31, .26);
+  position: relative;
+  transform: rotate(-1.2deg);
+  transition: .35s;
+}
+
+.film-reel-card:hover {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+/* 膠卷左右齒孔條 */
+.film-reel-card::before,
+.film-reel-card::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 10px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #F8F1D9 0px,
+    #F8F1D9 7px,
+    transparent 7px,
+    transparent 15px
+  );
+  opacity: .72;
+}
+
+.film-reel-card::before { left: 8px; }
+.film-reel-card::after { right: 8px; }
+
+.reel-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #D7CEB8;
+  margin-bottom: 8px;
+}
+
+.rec-dot {
+  color: #E06D53;
+  animation: recBlink 1.6s ease-in-out infinite;
+}
+
+@keyframes recBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+.recap-thumb {
+  position: relative;
+  height: 242px;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid rgba(248, 241, 217, .22);
+  background: #171612;
+}
+
+.recap-thumb img {
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.16) saturate(.82) contrast(1.03);
+  transition: .45s;
+}
+
+.film-reel-card:hover .recap-thumb img {
+  transform: scale(1.05);
+}
+
+.recap-play-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(253, 249, 236, .95);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  padding-left: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  transition: .3s;
+}
+
+.film-reel-card:hover .recap-play-btn {
+  background: var(--red);
+  color: var(--paper-light);
+  transform: scale(1.1);
+}
+
+.recap-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-family: "DM Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  color: #B9B09B;
+}
+
+/* 右側說明與章節膠卷標籤 */
+.recap-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  background: var(--red);
+  color: var(--paper-light);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.recap-info h3 {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.recap-info p {
+  font-size: 13px;
+  line-height: 2.4;
+  color: var(--muted);
+}
+
+.recap-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.recap-chip {
+  padding: 5px 11px;
+  background: var(--paper-light);
+  border: 1px dashed var(--line);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+.recap-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 13px 28px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: var(--paper-light);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.recap-cta:hover {
+  background: var(--paper-light);
+  color: var(--red);
+}
+
+/* 專題報告雙書籤入口 (ABOUT & LINK) */
+.docs-section {
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  padding: 50px 44px;
+  margin-bottom: 85px;
+  position: relative;
+}
+
+.docs-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.doc-card {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 32px 28px;
+  box-shadow: 0 8px 20px var(--shadow);
+  transition: .3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.doc-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--red);
+}
+
+.doc-card small {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.doc-card h3 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.doc-card p {
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.doc-btn {
+  align-self: flex-start;
+  padding: 10px 20px;
+  border: 1px solid var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.doc-card:hover .doc-btn {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper-light);
+}
+
+/* =========================================
+   航空郵簡風明信片互動區 (AIR MAIL POSTCARD)
+   ========================================= */
+.feedback-section {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 54px 44px 48px;
+  margin-bottom: 85px;
+  box-shadow: 0 14px 34px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.feedback-section::before,
+.feedback-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #A65E49 0px,
+    #A65E49 14px,
+    transparent 14px,
+    transparent 22px,
+    #4F6D7A 22px,
+    #4F6D7A 36px,
+    transparent 36px,
+    transparent 44px
+  );
+  opacity: .75;
+}
+
+.feedback-section::before { top: 0; }
+.feedback-section::after { bottom: 0; }
+
+.feedback-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 42px;
+}
+
+.airmail-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.feedback-header p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.3;
+  margin-top: 10px;
+}
+
+.feedback-layout {
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  gap: 38px;
+  align-items: start;
+}
+
+.postcard-form {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 30px 28px;
+  position: relative;
+  box-shadow: 0 8px 22px rgba(70, 54, 32, .08);
+}
+
+.form-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.form-header-row span {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.form-header-row small {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13.5px;
+  outline: none;
+  transition: .25s;
+}
+
+.form-control:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(166, 94, 73, .1);
+}
+
+.dream-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.dream-tag-btn {
+  padding: 5px 11px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+  transition: .25s;
+}
+
+.dream-tag-btn:hover,
+.dream-tag-btn.selected {
+  background: var(--alpine);
+  border-color: var(--alpine);
+  color: var(--paper-light);
+}
+
+.submit-postcard-btn {
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: var(--paper-light);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  transition: .3s;
+}
+
+.submit-postcard-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.postcard-board {
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  padding: 26px 26px 24px;
+  position: relative;
+}
+
+.postcard-wall-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.postcard-wall-title span:last-child {
+  padding: 3px 10px;
+  background: var(--paper-light);
+  border: 1px solid var(--red);
+  color: var(--red);
+}
+
+.postcard-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.guest-postcard {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+  box-shadow: 0 8px 20px rgba(70, 54, 32, .1);
+  display: grid;
+  grid-template-columns: 1fr 118px;
+  gap: 18px;
+  position: relative;
+  transition: .35s;
+  animation: popCard .45s ease;
+}
+
+.guest-postcard:nth-child(odd) { transform: rotate(-.5deg); }
+.guest-postcard:nth-child(even) { transform: rotate(.55deg); }
+
+.guest-postcard:hover {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: 0 12px 26px rgba(70, 54, 32, .16);
+  z-index: 3;
+}
+
+@keyframes popCard {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pc-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pc-to-line {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--alpine);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pc-to-line strong {
+  font-family: "Noto Serif TC", serif;
+  font-size: 14px;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+
+.pc-lined-paper {
+  font-size: 13px;
+  line-height: 28px;
+  color: var(--ink);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    rgba(222, 211, 185, .65) 28px
+  );
+  padding-bottom: 4px;
+  min-height: 56px;
+}
+
+.pc-sender-row {
+  margin-top: 10px;
+  font-family: "DM Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.pc-right {
+  border-left: 1px dashed var(--line);
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.postage-stamp {
+  width: 66px;
+  height: 76px;
+  background: var(--paper);
+  border: 2px dotted var(--red);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+.stamp-art {
+  width: 100%;
+  height: 44px;
+  background: var(--red);
+  color: var(--paper-light);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.stamp-art.alpine { background: var(--alpine); }
+.stamp-art.indigo { background: var(--indigo); }
+.stamp-art.sea { background: var(--sea); }
+
+.postage-stamp span {
+  font-family: "DM Mono", monospace;
+  font-size: 7.5px;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+.postmark-circle {
+  position: absolute;
+  bottom: 22px;
+  left: 2px;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(166, 94, 73, .55);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: "DM Mono", monospace;
+  font-size: 7px;
+  line-height: 1.2;
+  text-align: center;
+  color: rgba(166, 94, 73, .75);
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+
+.pc-zip-boxes {
+  display: flex;
+  gap: 3px;
+  margin-top: 8px;
+}
+
+.pc-zip-boxes i {
+  display: block;
+  width: 12px;
+  height: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.dream-stats-bar {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: "DM Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.dream-stats-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  padding: 4px 10px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+/* 手帳結語 */
+.memory-note {
+  position: relative;
+  background: #EDE3C9;
+  padding: 38px;
+  transform: rotate(-.4deg);
+  box-shadow: 0 5px 15px var(--shadow);
+  text-align: center;
+}
+
+.memory-note p {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.8;
+}
+
+.memory-note small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  color: var(--red);
+  margin-top: 14px;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 頁尾 */
+footer {
+  padding: 35px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 手機版響應式設計 */
+@media(max-width: 900px) {
+  .site-header { padding: 0 5%; }
+  .menu-button { display: block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav.show { display: flex; }
+
+  .roll-card { width: calc((100% - 30px) / 2); }
+  .recap-video-section { grid-template-columns: 1fr; padding: 34px 24px; gap: 28px; }
+  .docs-grid { grid-template-columns: 1fr; }
+  .feedback-layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 560px) {
+  .wrap { width: 89%; }
+  .brand { font-size: 18px; }
+  .hero-carousel { height: 380px; }
+  .carousel-arrow { width: 36px; height: 36px; font-size: 15px; }
+  .content { padding: 60px 0 75px; }
+  .roll-card { width: 100%; }
+  .recap-thumb { height: 200px; }
+  .film-reel-card { padding: 10px 20px 12px; }
+  .docs-section, .feedback-section { padding: 34px 18px; }
+  .postcard-form, .postcard-board { padding: 20px 16px; }
+  .guest-postcard { grid-template-columns: 1fr; gap: 14px; }
+  .pc-right {
+    border-left: 0;
+    border-top: 1px dashed var(--line);
+    padding-left: 0;
+    padding-top: 12px;
+    flex-direction: row;
+  }
+  .postmark-circle { position: static; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    Sherry's Strolling Diary
+    <small>TRAVEL JOURNAL</small>
+  </a>
+
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="active">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="recommend.html">LINK</a>
+    <a href="tainan.html">台南</a>
+    <a href="yilan.html">宜蘭</a>
+    <a href="penghu.html">澎湖</a>
+    <a href="japan.html">日本</a>
+    <a href="swiss.html">瑞士</a>
+  </nav>
+</header>
+
+<!-- 網頁上方：純淨照片輪播功能（無中間大字） -->
+<section class="hero-carousel" id="hero-carousel" aria-label="精選旅行照片輪播">
+  <div class="carousel-slides">
+    <a class="carousel-slide active" href="tainan.html" aria-label="前往台南旅行頁面">
+      <img src="images/tainan_6.jpg" alt="台南・慢步調的日常">
+    </a>
+
+    <a class="carousel-slide" href="yilan.html" aria-label="前往宜蘭旅行頁面">
+      <img src="images/yilan_2.jpg" alt="宜蘭・山海之間">
+    </a>
+
+    <a class="carousel-slide" href="penghu.html" aria-label="前往澎湖旅行頁面">
+      <img src="images/penghu_5.jpg" alt="澎湖・夏日海島">
+    </a>
+
+    <a class="carousel-slide" href="japan.html" aria-label="前往日本旅行頁面">
+      <img src="images/japan_2.jpg" alt="日本・冬日物語">
+    </a>
+
+    <a class="carousel-slide" href="swiss.html" aria-label="前往瑞士旅行頁面">
+      <img src="images/swiss_1.jpg" alt="瑞士・走進童話">
+    </a>
+  </div>
+
+  <!-- 左右切換箭頭 -->
+  <button class="carousel-arrow prev" aria-label="上一張照片" onclick="moveSlide(-1)">‹</button>
+  <button class="carousel-arrow next" aria-label="下一張照片" onclick="moveSlide(1)">›</button>
+
+  <!-- 底部計數器與進度條指示器 -->
+  <div class="carousel-controls">
+    <span class="carousel-counter" id="carousel-counter">FRAME 01 / 05 — TAINAN</span>
+    <div class="carousel-dots" id="carousel-dots">
+      <button class="carousel-dot active" aria-label="第 1 張" onclick="goToSlide(0)"></button>
+      <button class="carousel-dot" aria-label="第 2 張" onclick="goToSlide(1)"></button>
+      <button class="carousel-dot" aria-label="第 3 張" onclick="goToSlide(2)"></button>
+      <button class="carousel-dot" aria-label="第 4 張" onclick="goToSlide(3)"></button>
+      <button class="carousel-dot" aria-label="第 5 張" onclick="goToSlide(4)"></button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap content">
+  <!-- 手帳前言 -->
+  <section class="journal-intro">
+    <div class="eyebrow">WELCOME TO MY TRAVEL ARCHIVE</div>
+    <h2 class="section-title">Film Strip Journal</h2>
+    <p>
+      每一趟旅程都有屬於自己的光影與節奏。從台灣巷弄的午後散步、海島的夏日煙火，到冬日雪國的合掌村與阿爾卑斯山小鎮，這裡記錄了五段珍貴的旅行片段。
+    </p>
+  </section>
+
+  <!-- 五卷旅行底片收藏冊（上方 3 張、下方 2 張置中對齊） -->
+  <section class="rolls-section">
+    <div class="rolls-header">
+      <div>
+        <div class="eyebrow">COLLECTED JOURNEYS / 001—005</div>
+        <h2 class="section-title">旅行底片收藏冊</h2>
+      </div>
+      <span class="eyebrow" style="color: var(--muted);">SELECT A ROLL TO OPEN</span>
+    </div>
+
+    <div class="rolls-grid">
+      <!-- 01 台南 -->
+      <a class="roll-card" href="tainan.html">
+        <div class="tape"></div>
+        <div class="roll-thumb">
+          <img src="images/tainan_1.jpg" alt="台南・慢步調的日常">
+        </div>
+        <div class="roll-meta">
+          <span>ROLL NO. 001</span>
+          <span>TAINAN, TW</span>
+        </div>
+        <h3>台南・慢步調的日常</h3>
+        <p>國華街美食、昭和喫茶店與漁光島夕陽，收藏老屋巷弄裡的溫柔時光。</p>
+        <span class="roll-link-text">OPEN JOURNAL →</span>
+      </a>
+
+      <!-- 02 宜蘭 -->
+      <a class="roll-card" href="yilan.html">
+        <div class="tape" style="background: rgba(102, 112, 92, .32);"></div>
+        <div class="roll-thumb">
+          <img src="images/yilan_0.jpg" alt="宜蘭・山海之間">
+        </div>
+        <div class="roll-meta">
+          <span>ROLL NO. 002</span>
+          <span>YILAN, TW</span>
+        </div>
+        <h3>宜蘭・山海之間</h3>
+        <p>彈跳工廠、海岸沙灘車與斑比山丘，用復古票根記下與自然貼近的三日。</p>
+        <span class="roll-link-text" style="color: var(--green);">OPEN JOURNAL →</span>
+      </a>
+
+      <!-- 03 澎湖 -->
+      <a class="roll-card" href="penghu.html">
+        <div class="tape" style="background: rgba(79, 109, 122, .25);"></div>
+        <div class="roll-thumb">
+          <img src="images/penghu_4.jpg" alt="澎湖・夏日海島">
+        </div>
+        <div class="roll-meta">
+          <span>ROLL NO. 003</span>
+          <span>PENGHU, TW</span>
+        </div>
+        <h3>澎湖・夏日海島</h3>
+        <p>吉貝嶼浪花、摩西分海奇景與花火節夜空，把夏天的海風封存進日誌裡。</p>
+        <span class="roll-link-text" style="color: var(--sea);">OPEN JOURNAL →</span>
+      </a>
+
+      <!-- 04 日本（第二列左側，與瑞士一起整體置中） -->
+      <a class="roll-card" href="japan.html">
+        <div class="tape" style="background: rgba(75, 91, 110, .22);"></div>
+        <div class="roll-thumb">
+          <img src="images/japan_0.jpg" alt="日本・冬日物語">
+        </div>
+        <div class="roll-meta">
+          <span>ROLL NO. 004</span>
+          <span>CHUBU &amp; HOKURIKU, JP</span>
+        </div>
+        <h3>日本・冬日物語</h3>
+        <p>白川鄉合掌村雪景、兼六園與飛驒高山老街，帶著御朱印帳走進銀白世界。</p>
+        <span class="roll-link-text" style="color: var(--indigo);">OPEN JOURNAL →</span>
+      </a>
+
+      <!-- 05 瑞士（第二列右側，與日本一起整體置中） -->
+      <a class="roll-card" href="swiss.html">
+        <div class="tape" style="background: rgba(74, 107, 107, .24);"></div>
+        <div class="roll-thumb">
+          <img src="images/swiss_1.jpg" alt="瑞士・走進童話">
+        </div>
+        <div class="roll-meta">
+          <span>ROLL NO. 005</span>
+          <span>ALPS, CH</span>
+        </div>
+        <h3>瑞士・走進童話</h3>
+        <p>格林德瓦夢幻山坡、勞特布龍嫩瀑布與馬特洪峰，探索地圖上的阿爾卑斯夢想。</p>
+        <span class="roll-link-text" style="color: var(--alpine);">OPEN JOURNAL →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 特色升級：2026 年度回顧底片膠卷放映窗 -->
+  <section class="recap-video-section">
+    <div class="tape"></div>
+    <!-- 請將下方 href 替換成你的 2026 回顧影片連結 -->
+    <a class="film-reel-card" href="https://www.youtube.com/shorts/6LwsevS6pSE" target="_blank" rel="noopener noreferrer">
+      <div class="reel-top-bar">
+        <span>SUPER 8 / 2026 REWIND</span>
+        <span><span class="rec-dot">●</span> ARCHIVE REEL</span>
+      </div>
+      <div class="recap-thumb">
+        <img src="images/japan_0.jpg" alt="2026 年度旅行回顧影片封面">
+        <div class="recap-play-btn">▶</div>
+      </div>
+      <div class="recap-caption">
+        <span>FRAME 2026-FINALE</span>
+        <span>WATCH RECAP ↗</span>
+      </div>
+    </a>
+
+    <div class="recap-info">
+      <div class="recap-badge">★ 2026 YEAR IN REVIEW</div>
+      <h3>2026 年度旅行回顧短片</h3>
+      <p>
+        把一整年走過的山海、巷弄夕陽、海島煙火與冬日初雪剪輯成一卷年度膠卷短片。按下播放鍵，一起回到那些會發光的旅行時刻。
+      </p>
+     
+      <!-- 請將下方 href 替換成你的 2026 回顧影片連結 -->
+      <a class="recap-cta" href="https://www.youtube.com/shorts/6LwsevS6pSE" target="_blank" rel="noopener noreferrer">
+        ▶ 前往觀看 2026 回顧影片 ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- 網站規劃與分析專區入口 -->
+  <section class="docs-section">
+    <div class="tape"></div>
+    <div class="docs-header">
+      <div class="eyebrow">PROJECT NOTES &amp; CASE STUDY</div>
+      <h2 class="section-title">網站企劃與設計分析專區</h2>
+    </div>
+
+    <div class="docs-grid">
+      <a class="doc-card" href="about.html">
+        <div>
+          <small>01 / ABOUT THIS SITE</small>
+          <h3>網站規劃概念與架構說明</h3>
+          <p>詳細介紹《Sherry's Strolling Diary》的復古底片手帳設計理念、色彩字體規範、全站 Sitemap 架構與各頁互動功能。</p>
+        </div>
+        <span class="doc-btn">閱讀網站說明 →</span>
+      </a>
+
+      <a class="doc-card" href="recommend.html">
+        <div>
+          <small>02 / WEB DESIGN REVIEW</small>
+          <h3>推薦網站製作分析（旅行履行中）</h3>
+          <p>解析旅遊圖文誌型網站《旅行履行中》的資訊架構、版面設計特色、推薦原因，以及設計角度的優缺點評估。</p>
+        </div>
+        <span class="doc-btn">閱讀分析報告 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 航空郵簡風明信片互動回饋區 -->
+  <section class="feedback-section" id="dream-feedback">
+    <div class="feedback-header">
+      <div class="airmail-badge">PAR AVION · AIR MAIL</div>
+      <h2 class="section-title">寄一張夢想明信片給我</h2>
+      <p>逛完這本旅行手帳後，你心中最想出發的夢想目的地是哪裡呢？寫下你的願望與理由，讓它成為明信片牆上的下一張風景！</p>
+    </div>
+
+    <div class="feedback-layout">
+      <!-- 左側：寄件人填寫明信片 -->
+      <form class="postcard-form" onsubmit="submitDreamPostcard(event)">
+        <div class="form-header-row">
+          <span>Write a Postcard</span>
+          <small>NO. 2026-POST</small>
+        </div>
+
+        <div class="form-group">
+          <label for="visitor-name">SENDER / 你的暱稱</label>
+          <input class="form-control" id="visitor-name" type="text" placeholder="例如：Sherry" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dream-place">DESTINATION / 最想去的夢想地方</label>
+          <div class="dream-tags">
+            <button type="button" class="dream-tag-btn" onclick="pickDreamPlace('瑞士・格林德瓦', this)">🇨🇭 瑞士格林德瓦</button>
+            <button type="button" class="dream-tag-btn" onclick="pickDreamPlace('日本・白川鄉合掌村', this)">🇯🇵 日本合掌村</button>
+            <button type="button" class="dream-tag-btn" onclick="pickDreamPlace('澎湖・夏日花火節', this)">🏝 澎湖花火節</button>
+            <button type="button" class="dream-tag-btn" onclick="pickDreamPlace('台南・老屋散步', this)">🏮 台南巷弄</button>
+          </div>
+          <input class="form-control" id="dream-place" type="text" placeholder="點選上方標籤或自行輸入任何夢想地點..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="dream-note">MESSAGE / 想說的話與出發理由</label>
+          <textarea class="form-control" id="dream-note" rows="3" placeholder="寫下為什麼想去這個地方，或給這個網站的小回饋..." required></textarea>
+        </div>
+
+        <button class="submit-postcard-btn" type="submit">✦ 蓋章寄出明信片 / SEND POSTCARD</button>
+      </form>
+
+      <!-- 右側：實體手寫明信片展示板 -->
+      <div class="postcard-board">
+        <div class="postcard-wall-title">
+          <span>POSTCARD COLLECTION BOARD</span>
+          <span id="postcard-count">03 POSTCARDS</span>
+        </div>
+
+        <div class="postcard-wall" id="postcard-wall">
+          <!-- 明信片 01 -->
+          <article class="guest-postcard">
+            <div class="pc-left">
+              <div>
+                <div class="pc-to-line">TO: <strong>瑞士・格林德瓦</strong></div>
+                <p class="pc-lined-paper">看了瑞士那頁的互動小鎮地圖後超心動，好想親自去夢幻山坡看木屋點燈！</p>
+              </div>
+              <div class="pc-sender-row">
+                <span>FROM: Denise</span>
+                <span>POSTMARK · 2026</span>
+              </div>
+            </div>
+
+            <div class="pc-right">
+              <div class="postage-stamp">
+                <div class="stamp-art alpine">⛰</div>
+                <span>ALPS 2026</span>
+              </div>
+              <div class="postmark-circle">YOHAKU<br>POST<br>2026</div>
+              <div class="pc-zip-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <!-- 明信片 02 -->
+          <article class="guest-postcard">
+            <div class="pc-left">
+              <div>
+                <div class="pc-to-line">TO: <strong>日本・白川鄉合掌村</strong></div>
+                <p class="pc-lined-paper">網站的復古底片色調很有溫度，希望冬天也能去合掌村親眼看看厚厚的雪景。</p>
+              </div>
+              <div class="pc-sender-row">
+                <span>FROM: 阿哲</span>
+                <span>POSTMARK · 2026</span>
+              </div>
+            </div>
+
+            <div class="pc-right">
+              <div class="postage-stamp">
+                <div class="stamp-art indigo">❄</div>
+                <span>JAPAN 2026</span>
+              </div>
+              <div class="postmark-circle">WINTER<br>MAIL<br>2026</div>
+              <div class="pc-zip-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <!-- 明信片 03 -->
+          <article class="guest-postcard">
+            <div class="pc-left">
+              <div>
+                <div class="pc-to-line">TO: <strong>澎湖・夏日花火節</strong></div>
+                <p class="pc-lined-paper">想在夏天的晚上吹著海風看煙火綻放，再搭船去吉貝嶼踩踩白沙灘！</p>
+              </div>
+              <div class="pc-sender-row">
+                <span>FROM: Mina</span>
+                <span>POSTMARK · 2026</span>
+              </div>
+            </div>
+
+            <div class="pc-right">
+              <div class="postage-stamp">
+                <div class="stamp-art sea">✦</div>
+                <span>ISLAND 2026</span>
+              </div>
+              <div class="postmark-circle">SUMMER<br>POST<br>2026</div>
+              <div class="pc-zip-boxes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 底部人氣目的地統計標籤 -->
+        <div class="dream-stats-bar">
+          <span>TOP WISHES:</span>
+          <div class="dream-stats-pills" id="dream-stats-pills">
+            <span class="stat-pill">🇨🇭 瑞士格林德瓦</span>
+            <span class="stat-pill">🇯🇵 白川鄉合掌村</span>
+            <span class="stat-pill">🏝 澎湖花火節</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 手帳結語 -->
+  <div class="memory-note">
+    <div class="tape"></div>
+    <p>“Collect moments, not things — every page is a quiet postcard from the road.”</p>
+    <small>SHERRY'S STROLLING DIARY — INDEX ARCHIVE</small>
+  </div>
+</main>
+
+<footer>
+  <span>Sherry's Strolling Diary</span>
+  <span>MADE OF LITTLE MEMORIES.</span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+/* 1. 照片輪播控制邏輯 */
+const slides = document.querySelectorAll(".carousel-slide");
+const dots = document.querySelectorAll(".carousel-dot");
+const counterEl = document.getElementById("carousel-counter");
+const slideLabels = ["TAINAN", "YILAN", "PENGHU", "JAPAN", "SWITZERLAND"];
+let currentIndex = 0;
+let autoPlayTimer = null;
+
+function updateCarousel(index) {
+  currentIndex = (index + slides.length) % slides.length;
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === currentIndex);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === currentIndex);
+  });
+
+  const num = String(currentIndex + 1).padStart(2, "0");
+  const total = String(slides.length).padStart(2, "0");
+  counterEl.textContent = `FRAME ${num} / ${total} — ${slideLabels[currentIndex]}`;
+}
+
+function moveSlide(step) {
+  updateCarousel(currentIndex + step);
+  resetAutoPlay();
+}
+
+function goToSlide(index) {
+  updateCarousel(index);
+  resetAutoPlay();
+}
+
+function startAutoPlay() {
+  clearInterval(autoPlayTimer);
+  autoPlayTimer = setInterval(() => {
+    updateCarousel(currentIndex + 1);
+  }, 4500);
+}
+
+function resetAutoPlay() {
+  startAutoPlay();
+}
+
+const heroCarousel = document.getElementById("hero-carousel");
+heroCarousel.addEventListener("mouseenter", () => clearInterval(autoPlayTimer));
+heroCarousel.addEventListener("mouseleave", startAutoPlay);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") moveSlide(-1);
+  if (event.key === "ArrowRight") moveSlide(1);
+});
+
+startAutoPlay();
+
+/* 2. 瀏覽者回饋表單：快速點選夢想地點與生成實體郵票明信片 */
+function pickDreamPlace(place, btn) {
+  document.getElementById("dream-place").value = place;
+  document.querySelectorAll(".dream-tag-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+function getStampStyle(place) {
+  if (place.includes("瑞士") || place.includes("山")) return { cls: "alpine", icon: "⛰", label: "ALPS 2026" };
+  if (place.includes("日本") || place.includes("雪") || place.includes("合掌")) return { cls: "indigo", icon: "❄", label: "JAPAN 2026" };
+  if (place.includes("澎湖") || place.includes("海") || place.includes("島")) return { cls: "sea", icon: "✦", label: "ISLAND 2026" };
+  return { cls: "", icon: "✈", label: "DREAM 2026" };
+}
+
+function submitDreamPostcard(event) {
+  event.preventDefault();
+
+  const nameInput = document.getElementById("visitor-name");
+  const placeInput = document.getElementById("dream-place");
+  const noteInput = document.getElementById("dream-note");
+
+  const name = nameInput.value.trim();
+  const place = placeInput.value.trim();
+  const note = noteInput.value.trim();
+  if (!name || !place || !note) return;
+
+  const stampInfo = getStampStyle(place);
+
+  const card = document.createElement("article");
+  card.className = "guest-postcard";
+
+  const left = document.createElement("div");
+  left.className = "pc-left";
+
+  const topBlock = document.createElement("div");
+  const toLine = document.createElement("div");
+  toLine.className = "pc-to-line";
+  toLine.textContent = "TO: ";
+
+  const destStrong = document.createElement("strong");
+  destStrong.textContent = place;
+  toLine.appendChild(destStrong);
+
+  const msgP = document.createElement("p");
+  msgP.className = "pc-lined-paper";
+  msgP.textContent = note;
+
+  topBlock.appendChild(toLine);
+  topBlock.appendChild(msgP);
+
+  const senderRow = document.createElement("div");
+  senderRow.className = "pc-sender-row";
+
+  const senderSpan = document.createElement("span");
+  senderSpan.textContent = `FROM: ${name}`;
+  const timeSpan = document.createElement("span");
+  timeSpan.textContent = "POSTMARK · JUST NOW";
+
+  senderRow.appendChild(senderSpan);
+  senderRow.appendChild(timeSpan);
+
+  left.appendChild(topBlock);
+  left.appendChild(senderRow);
+
+  const right = document.createElement("div");
+  right.className = "pc-right";
+
+  const stamp = document.createElement("div");
+  stamp.className = "postage-stamp";
+
+  const stampArt = document.createElement("div");
+  stampArt.className = `stamp-art ${stampInfo.cls}`.trim();
+  stampArt.textContent = stampInfo.icon;
+
+  const stampLabel = document.createElement("span");
+  stampLabel.textContent = stampInfo.label;
+
+  stamp.appendChild(stampArt);
+  stamp.appendChild(stampLabel);
+
+  const postmark = document.createElement("div");
+  postmark.className = "postmark-circle";
+  postmark.innerHTML = "AIR<br>MAIL<br>2026";
+
+  const zip = document.createElement("div");
+  zip.className = "pc-zip-boxes";
+  zip.setAttribute("aria-hidden", "true");
+  zip.innerHTML = "<i></i><i></i><i></i><i></i>";
+
+  right.appendChild(stamp);
+  right.appendChild(postmark);
+  right.appendChild(zip);
+
+  card.appendChild(left);
+  card.appendChild(right);
+
+  const wall = document.getElementById("postcard-wall");
+  wall.insertBefore(card, wall.firstChild);
+
+  const totalCards = wall.querySelectorAll(".guest-postcard").length;
+  document.getElementById("postcard-count").textContent =
+    `${String(totalCards).padStart(2, "0")} POSTCARDS`;
+
+  const statsContainer = document.getElementById("dream-stats-pills");
+  const newPill = document.createElement("span");
+  newPill.className = "stat-pill";
+  newPill.textContent = `${stampInfo.icon} ${place}`;
+  statsContainer.insertBefore(newPill, statsContainer.firstChild);
+  if (statsContainer.children.length > 4) {
+    statsContainer.removeChild(statsContainer.lastChild);
+  }
+
+  nameInput.value = "";
+  placeInput.value = "";
+  noteInput.value = "";
+  document.querySelectorAll(".dream-tag-btn").forEach(b => b.classList.remove("selected"));
+}
+
+/* 3. 手機版漢堡選單 */
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

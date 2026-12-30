@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瑞士・走進童話 | Sherry's Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #F8F1D9;
+  --paper-dark: #F0E7CE;
+  --paper-light: #FDF9EC;
+  --ink: #39372F;
+  --muted: #8B8273;
+  --red: #A65E49;
+  --swiss-red: #C83E2B;
+  --alpine: #4A6B6B;
+  --gold: #B6894A;
+  --alpine-soft: rgba(74, 107, 107, .24);
+  --line: #DED3B9;
+  --shadow: rgba(70, 54, 32, .13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif TC", serif;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* 導覽列 */
+.site-header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(248,241,217,.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-size: 21px;
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.brand small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav a {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav a:hover,
+.nav a.active { color: var(--alpine); }
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+}
+
+/* =========================================
+   最上方：行駛中的瑞士景觀火車軌道列
+   ========================================= */
+.top-train-strip {
+  position: relative;
+  height: 54px;
+  background: linear-gradient(180deg, #EFE6CC 0%, #E7DCB9 100%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.train-route-tag {
+  position: relative;
+  z-index: 5;
+  align-self: center;
+  margin-left: 7%;
+  padding: 4px 10px;
+  background: rgba(253, 249, 236, .9);
+  border: 1px solid var(--line);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--alpine);
+  white-space: nowrap;
+}
+
+.train-controls-mini {
+  position: relative;
+  z-index: 5;
+  align-self: center;
+  margin-left: auto;
+  margin-right: 7%;
+  display: flex;
+  gap: 6px;
+}
+
+.mini-train-btn {
+  padding: 4px 9px;
+  background: var(--paper-light);
+  border: 1px solid var(--alpine);
+  color: var(--alpine);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.mini-train-btn:hover,
+.mini-train-btn.active {
+  background: var(--alpine);
+  color: var(--paper-light);
+}
+
+/* 鐵軌枕木與鋼軌 */
+.rail-track-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B8273 0px,
+    #8B8273 4px,
+    transparent 4px,
+    transparent 16px
+  );
+  border-top: 1.5px solid #6E6659;
+}
+
+/* 整列瑞士火車（車頭 + 兩節車廂） */
+.swiss-train-mover {
+  position: absolute;
+  bottom: 5px;
+  left: -320px;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  animation: trainRideAcross 16s linear infinite;
+  z-index: 3;
+}
+
+.swiss-train-mover.fast {
+  animation-duration: 7.5s;
+}
+
+.swiss-train-mover.paused {
+  animation-play-state: paused;
+}
+
+.swiss-train-mover.paused .train-wheel {
+  animation-play-state: paused;
+}
+
+@keyframes trainRideAcross {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100vw + 360px)); }
+}
+
+.train-car {
+  position: relative;
+  height: 22px;
+  background: #FDF9EC;
+  border: 1.5px solid var(--swiss-red);
+  border-radius: 3px 3px 2px 2px;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  gap: 4px;
+  animation: carChug .45s ease-in-out infinite;
+}
+
+.train-car.loco {
+  width: 68px;
+  background: var(--swiss-red);
+  border-color: #8E2517;
+  border-radius: 4px 10px 2px 2px;
+}
+
+.train-car.coach {
+  width: 62px;
+}
+
+/* 車頂集電弓 */
+.train-car.loco::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 16px;
+  height: 5px;
+  border-top: 1.5px solid var(--ink);
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+  transform: skewX(-20deg);
+}
+
+/* 瑞士紅底白十字徽章 */
+.swiss-cross-badge {
+  width: 12px;
+  height: 12px;
+  background: var(--swiss-red);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.swiss-cross-badge::before,
+.swiss-cross-badge::after {
+  content: "";
+  position: absolute;
+  background: #FFFFFF;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.swiss-cross-badge::before { width: 8px; height: 2.5px; }
+.swiss-cross-badge::after { width: 2.5px; height: 8px; }
+
+.loco-window {
+  width: 13px;
+  height: 10px;
+  background: #D8E8EE;
+  border: 1px solid #8E2517;
+  border-radius: 1px 5px 1px 1px;
+  margin-left: auto;
+}
+
+.coach-win {
+  width: 10px;
+  height: 9px;
+  background: #DCEAF0;
+  border: 1px solid var(--alpine);
+  border-radius: 1px;
+}
+
+/* 連結器 */
+.train-car + .train-car::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  bottom: 6px;
+  width: 6px;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* 車輪 */
+.train-wheel {
+  position: absolute;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.5px solid #FDF9EC;
+  animation: wheelSpin .55s linear infinite;
+}
+
+.train-wheel.w1 { left: 9px; }
+.train-wheel.w2 { right: 9px; }
+
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes carChug {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+/* 共用容器與元件 */
+.wrap {
+  width: min(1100px, 86%);
+  margin: auto;
+}
+
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--alpine);
+}
+
+.section-title {
+  font-size: clamp(27px, 4vw, 43px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1.5;
+}
+
+.tape {
+  width: 78px;
+  height: 24px;
+  background: var(--alpine-soft);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 3;
+}
+
+.film-label {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* 內頁封面 */
+.page-cover {
+  min-height: 360px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.page-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(22,32,34,.28),rgba(22,32,34,.48));
+  z-index: 1;
+}
+
+.page-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.12) saturate(.82);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cover-content .cover-number {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.cover-content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(45px, 7vw, 75px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin: 12px 0;
+}
+
+.cover-content p {
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+.content { padding: 80px 0 100px; }
+
+.page-intro {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.page-intro p {
+  max-width: 620px;
+  margin: 15px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.4;
+}
+
+/* 特點一：瑞士景觀列車＆童話小鎮互動路線圖 */
+.train-section {
+  margin-bottom: 85px;
+}
+
+.train-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.railway-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  position: relative;
+  margin-bottom: 34px;
+}
+
+.railway-track::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  border-top: 2px dashed var(--alpine);
+  opacity: .45;
+  z-index: 0;
+}
+
+.station-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6px;
+}
+
+.station-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--paper-light);
+  border: 2px solid var(--alpine);
+  color: var(--alpine);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  transition: .3s;
+}
+
+.station-btn.active .station-dot,
+.station-btn:hover .station-dot {
+  background: var(--alpine);
+  color: var(--paper-light);
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(74, 107, 107, .35);
+}
+
+.station-btn strong {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.station-btn span {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.village-showcase {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 40px;
+  box-shadow: 0 12px 30px var(--shadow);
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 42px;
+  align-items: center;
+  position: relative;
+}
+
+.village-photo-frame {
+  background: var(--paper);
+  padding: 12px 12px 32px;
+  box-shadow: 0 8px 22px rgba(70, 54, 32, .12);
+  transform: rotate(-1.2deg);
+  cursor: zoom-in;
+  position: relative;
+  transition: .35s;
+}
+
+.village-photo-frame:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.village-photo-frame img {
+  height: 285px;
+  object-fit: cover;
+  filter: sepia(.1) saturate(.85);
+}
+
+.village-photo-sub {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.village-info .altitude-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  background: var(--paper-dark);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.village-info h3 {
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.village-info .village-en {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--alpine);
+  margin-bottom: 16px;
+}
+
+.village-info p {
+  font-size: 13px;
+  line-height: 2.4;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.village-spot-list {
+  background: var(--paper);
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+  font-size: 12px;
+  line-height: 2;
+  color: var(--ink);
+}
+
+/* 童話小鎮互動地圖區塊 */
+.map-section {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 45px 40px;
+  margin-bottom: 85px;
+  box-shadow: 0 10px 28px var(--shadow);
+  position: relative;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.map-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.map-tab-btn {
+  padding: 8px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.map-tab-btn:hover,
+.map-tab-btn.active {
+  background: var(--alpine);
+  border-color: var(--alpine);
+  color: var(--paper-light);
+}
+
+.map-frame-wrap {
+  background: var(--paper);
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 390px;
+  border: 0;
+  display: block;
+  filter: sepia(.12) saturate(.88);
+}
+
+.map-caption-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 0 4px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+/* 特點二：童話小鎮夢想集章清單 */
+.dream-checklist-section {
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  padding: 48px 42px;
+  margin-bottom: 85px;
+  position: relative;
+}
+
+.dream-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.dream-counter {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 8px 16px;
+  background: var(--paper-light);
+  border: 1px solid var(--alpine);
+  color: var(--alpine);
+}
+
+.dream-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.dream-card {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 24px 22px;
+  text-align: left;
+  position: relative;
+  transition: .3s;
+}
+
+.dream-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.dream-card.checked {
+  border-color: var(--alpine);
+  background: rgba(253, 249, 236, .75);
+}
+
+.dream-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.dream-wish-num {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.dream-check-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--alpine);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: transparent;
+  transition: .25s;
+}
+
+.dream-card.checked .dream-check-circle {
+  background: var(--alpine);
+  color: var(--paper-light);
+}
+
+.dream-card h4 {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.dream-card.checked h4 {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.dream-card p {
+  font-size: 12px;
+  line-height: 2.1;
+  color: var(--muted);
+}
+
+/* 底片牆 */
+.film-section { margin-top: 85px; }
+
+.film-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.film-strip {
+  background: #292822;
+  padding: 22px 12px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  position: relative;
+}
+
+.film-strip::before,
+.film-strip::after {
+  content: "▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  color: #e7dfce;
+  font-size: 12px;
+  letter-spacing: 5px;
+  white-space: nowrap;
+  line-height: 12px;
+}
+
+.film-strip::before { top: 4px; }
+.film-strip::after { bottom: 4px; }
+
+.film-frame {
+  flex: 0 0 220px;
+  height: 155px;
+  margin: 8px 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  border: 3px solid #292822;
+}
+
+.film-frame img {
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.15) saturate(.78);
+  transition: .4s;
+}
+
+.film-frame:hover img { transform: scale(1.08); }
+
+/* 網頁內直接播放影片區塊 */
+.video-player-section {
+  margin-top: 85px;
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  padding: 45px 40px;
+  box-shadow: 0 10px 26px var(--shadow);
+  position: relative;
+}
+
+.video-player-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.video-player-header p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+  letter-spacing: 1px;
+}
+
+.video-frame-box {
+  max-width: 820px;
+  margin: auto;
+  background: var(--paper-light);
+  padding: 14px 14px 24px;
+  box-shadow: 0 12px 30px rgba(41, 40, 34, .18);
+  position: relative;
+}
+
+.video-frame-box video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #1e1d19;
+  object-fit: cover;
+}
+
+.video-frame-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding: 0 4px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* 手帳文字 */
+.memory-note {
+  position: relative;
+  background: #EDE3C9;
+  padding: 35px;
+  margin-top: 75px;
+  transform: rotate(-.5deg);
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+.memory-note p {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 20px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.memory-note small {
+  display: block;
+  text-align: center;
+  font-family: "DM Mono", monospace;
+  color: var(--alpine);
+  margin-top: 15px;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 回首頁按鈕 */
+.back-home-wrap {
+  margin-top: 65px;
+  text-align: center;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 34px;
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  box-shadow: 0 6px 18px var(--shadow);
+  transition: .3s;
+}
+
+.back-home-btn:hover {
+  background: var(--alpine);
+  border-color: var(--alpine);
+  color: var(--paper-light);
+  transform: translateY(-3px);
+}
+
+/* 照片放大 Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(22,21,18,.92);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: min(850px, 90vw);
+  max-height: 85vh;
+  object-fit: contain;
+  border: 12px solid var(--paper-light);
+  border-bottom-width: 35px;
+}
+
+.lightbox button {
+  position: absolute;
+  right: 35px;
+  top: 25px;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 35px;
+}
+
+/* 頁尾 */
+footer {
+  padding: 35px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 手機版響應式設計 */
+@media(max-width: 900px) {
+  .site-header { padding: 0 5%; }
+  .menu-button { display: block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav.show { display: flex; }
+
+  .train-route-tag { margin-left: 5%; font-size: 8px; }
+  .train-controls-mini { margin-right: 5%; }
+
+  .railway-track { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .railway-track::before { display: none; }
+  .village-showcase { grid-template-columns: 1fr; padding: 28px 22px; gap: 28px; }
+  .map-section { padding: 34px 24px; }
+  .map-frame-wrap iframe { height: 320px; }
+  .dream-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 560px) {
+  .wrap { width: 89%; }
+  .brand { font-size: 18px; }
+  .train-route-tag { display: none; }
+  .page-cover { min-height: 270px; }
+  .content { padding: 55px 0 70px; }
+  .village-photo-frame img { height: 220px; }
+  .map-section { padding: 28px 18px; }
+  .map-frame-wrap iframe { height: 270px; }
+  .dream-checklist-section { padding: 34px 20px; }
+  .video-player-section { padding: 34px 18px; }
+  .video-frame-box { padding: 10px 10px 18px; }
+  .video-frame-footer { flex-direction: column; gap: 6px; text-align: center; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    Sherry's Strolling Diary
+    <small>TRAVEL JOURNAL</small>
+  </a>
+
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="recommend.html">LINK</a>
+    <a href="tainan.html">台南</a>
+    <a href="yilan.html">宜蘭</a>
+    <a href="penghu.html">澎湖</a>
+    <a href="japan.html">日本</a>
+    <a href="swiss.html" class="active">瑞士</a>
+  </nav>
+</header>
+
+<!-- 最上方：行駛中的瑞士景觀火車 -->
+<div class="top-train-strip" aria-label="行駛中的瑞士景觀火車">
+  <span class="train-route-tag">CH EXPRESS · ALPS LINE</span>
+
+  <div class="swiss-train-mover" id="swiss-train">
+    <!-- 車頭 -->
+    <div class="train-car loco" title="瑞士景觀火車">
+      <div class="swiss-cross-badge"></div>
+      <div class="loco-window"></div>
+      <div class="train-wheel w1"></div>
+      <div class="train-wheel w2"></div>
+    </div>
+
+    <!-- 第一節車廂 -->
+    <div class="train-car coach">
+      <div class="coach-win"></div>
+      <div class="coach-win"></div>
+      <div class="coach-win"></div>
+      <div class="train-wheel w1"></div>
+      <div class="train-wheel w2"></div>
+    </div>
+
+    <!-- 第二節車廂 -->
+    <div class="train-car coach">
+      <div class="coach-win"></div>
+      <div class="coach-win"></div>
+      <div class="coach-win"></div>
+      <div class="train-wheel w1"></div>
+      <div class="train-wheel w2"></div>
+    </div>
+  </div>
+
+  <div class="train-controls-mini">
+    <button type="button" class="mini-train-btn" id="btn-speed" onclick="toggleTrainSpeed()">加速</button>
+    <button type="button" class="mini-train-btn" id="btn-pause" onclick="toggleTrainPause()">暫停</button>
+  </div>
+
+  <div class="rail-track-line"></div>
+</div>
+
+<!-- 瑞士頁面內容 -->
+<main id="swiss">
+  <div class="page-cover">
+    <img src="images/swiss_1.jpg" alt="Switzerland">
+    <div class="cover-content">
+      <div class="cover-number">ROLL NO. 005 / SWITZERLAND</div>
+      <h1>Switzerland</h1>
+      <p>瑞士・走進童話</p>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <div class="page-intro">
+      <div class="eyebrow">A DREAM IN THE ALPS</div>
+      <h2 class="section-title">瑞士・走進童話</h2>
+      <p>壯麗的阿爾卑斯山、清澈的湖泊與山谷間的小鎮，構成一直想親自走訪的夢想風景。</p>
+    </div>
+
+    <!-- 特點一：瑞士景觀列車＆童話小鎮互動路線圖 -->
+    <section class="train-section">
+      <div class="train-header">
+        <div class="eyebrow">SCENIC RAILWAY ROUTE / FAIRYTALE TOWNS</div>
+        <h2 class="section-title">童話小鎮列車推薦路線</h2>
+      </div>
+
+      <div class="railway-track">
+        <button class="station-btn active" onclick="selectVillage(0)">
+          <div class="station-dot">01</div>
+          <strong>格林德瓦</strong>
+          <span>GRINDELWALD</span>
+        </button>
+
+        <button class="station-btn" onclick="selectVillage(1)">
+          <div class="station-dot">02</div>
+          <strong>勞特布龍嫩</strong>
+          <span>LAUTERBRUNNEN</span>
+        </button>
+
+        <button class="station-btn" onclick="selectVillage(2)">
+          <div class="station-dot">03</div>
+          <strong>策馬特山城</strong>
+          <span>ZERMATT</span>
+        </button>
+
+        <button class="station-btn" onclick="selectVillage(3)">
+          <div class="station-dot">04</div>
+          <strong>琉森湖畔</strong>
+          <span>LUZERN</span>
+        </button>
+      </div>
+
+      <div class="village-showcase">
+        <div class="village-photo-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <div class="tape"></div>
+          <img id="village-img" src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=85" alt="格林德瓦夢幻山坡">
+          <div class="village-photo-sub">
+            <span id="village-code">STOP 01 / BERNESE OBERLAND</span>
+            <span>CLICK TO ZOOM</span>
+          </div>
+        </div>
+
+        <div class="village-info">
+          <div class="altitude-pill" id="village-alt">⛰ ELEVATION 1,034 M</div>
+          <h3 id="village-title">格林德瓦・夢幻山坡木屋</h3>
+          <div class="village-en" id="village-en">Grindelwald — The Dreamy Slope</div>
+          <p id="village-desc">
+            被艾格峰北壁溫柔環抱的山谷小鎮，綠草坡上散落著一棟棟傳統木造小屋。傍晚當暖黃色的燈光在山坡上亮起，就像走進童話故事的插畫裡。
+          </p>
+          <div class="village-spot-list" id="village-spots">
+            <strong>✦ 推薦散步路線：</strong>夢幻山坡日落觀景點 → First 懸崖天空步道 → 鎮上百年木屋咖啡館
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 童話小鎮互動地圖區塊 -->
+    <section class="map-section">
+      <div class="tape"></div>
+      <div class="map-header">
+        <div>
+          <div class="eyebrow">ALPINE MAP / LOCATION VIEW</div>
+          <h2 class="section-title" style="font-size: clamp(23px, 3.2vw, 34px);">童話小鎮地圖探索</h2>
+        </div>
+
+        <div class="map-tabs">
+          <button class="map-tab-btn active" onclick="selectVillage(0)">01 格林德瓦</button>
+          <button class="map-tab-btn" onclick="selectVillage(1)">02 勞特布龍嫩</button>
+          <button class="map-tab-btn" onclick="selectVillage(2)">03 策馬特</button>
+          <button class="map-tab-btn" onclick="selectVillage(3)">04 琉森湖畔</button>
+        </div>
+      </div>
+
+      <div class="map-frame-wrap">
+        <iframe
+          id="swiss-map"
+          title="瑞士童話小鎮地圖"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Grindelwald,Switzerland&t=&z=12&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+        <div class="map-caption-bar">
+          <span id="map-location-label">PINNED: GRINDELWALD, SWITZERLAND</span>
+          <span id="map-coords">46.6242° N, 8.0414° E</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 特點二：可點擊勾選的童話小鎮夢想集章清單 -->
+    <section class="dream-checklist-section">
+      <div class="tape"></div>
+      <div class="dream-top">
+        <div>
+          <div class="eyebrow">FAIRYTALE BUCKET LIST / INTERACTIVE</div>
+          <h2 class="section-title" style="font-size: clamp(23px, 3.2vw, 34px);">童話小鎮夢想集章清單</h2>
+        </div>
+        <div class="dream-counter" id="dream-counter">COLLECTED: 1 / 6 WISHES</div>
+      </div>
+
+      <div class="dream-grid">
+        <button class="dream-card checked" onclick="toggleWish(this)">
+          <div class="dream-card-top">
+            <span class="dream-wish-num">WISH 01 / TRAIN</span>
+            <span class="dream-check-circle">✓</span>
+          </div>
+          <h4>搭乘景觀列車穿越山谷</h4>
+          <p>坐在全景玻璃車窗旁，看著雪峰、森林與石橋在窗外緩緩流動。</p>
+        </button>
+
+        <button class="dream-card" onclick="toggleWish(this)">
+          <div class="dream-card-top">
+            <span class="dream-wish-num">WISH 02 / VILLAGE</span>
+            <span class="dream-check-circle">✓</span>
+          </div>
+          <h4>在木屋陽台看夢幻山坡</h4>
+          <p>清晨推開木窗就能看見雲霧繚繞的雪山，配上一杯熱可可慢慢醒來。</p>
+        </button>
+
+        <button class="dream-card" onclick="toggleWish(this)">
+          <div class="dream-card-top">
+            <span class="dream-wish-num">WISH 03 / MATTERHORN</span>
+            <span class="dream-check-circle">✓</span>
+          </div>
+          <h4>等待馬特洪峰的黃金日出</h4>
+          <p>在無車小鎮策馬特的清晨，看第一道陽光把三角形山峰染成金色。</p>
+        </button>
+
+        <button class="dream-card" onclick="toggleWish(this)">
+          <div class="dream-card-top">
+            <span class="dream-wish-num">WISH 04 / LAKESIDE</span>
+            <span class="dream-check-circle">✓</span>
+          </div>
+          <h4>湖畔小鎮慢步調散步</h4>
+          <p>沿著清澈如鏡的湖水散步，坐在露天咖啡館裡欣賞天鵝與遠山。</p>
+        </button>
+
+        <button class="dream-card" onclick="toggleWish(this)">
+          <div class="dream-card-top">
+            <span class="dream-wish-num">WISH 05 / POSTCARD</span>
+            <span class="dream-check-circle">✓</span>
+          </div>
+          <h4>從阿爾卑斯山寄出明信片</h4>
+          <p>挑一張手繪風格的瑞士小鎮明信片，蓋上當地郵戳寄給未來的自己。</p>
+        </button>
+
+        <button class="dream-card" onclick="toggleWish(this)">
+          <div class="dream-card-top">
+            <span class="dream-wish-num">WISH 06 / FILM</span>
+            <span class="dream-check-circle">✓</span>
+          </div>
+          <h4>用底片拍下童話般的街角</h4>
+          <p>不急著安排滿滿的行程，只想好好感受當下，留下屬於自己的旅行回憶。</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 底片牆 -->
+    <div class="film-section">
+      <div class="film-heading">
+        <div>
+          <div class="eyebrow">DREAMLAND FRAMES</div>
+          <h2 class="section-title">Film Gallery</h2>
+        </div>
+        <div class="film-label">35MM / 001—003</div>
+      </div>
+
+      <div class="film-strip">
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=85" alt="Switzerland travel photo 1">
+        </div>
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Switzerland travel photo 2">
+        </div>
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Switzerland travel photo 3">
+        </div>
+      </div>
+    </div>
+
+    <!-- 手帳結語 -->
+    <div class="memory-note">
+      <div class="tape"></div>
+      <p>“Somewhere, someday. I hope that one day, I can step into this scenery myself.”</p>
+      <small>NOTES FROM MY JOURNEY — SWITZERLAND</small>
+    </div>
+
+    <!-- 回首頁功能按鈕 -->
+    <div class="back-home-wrap">
+      <a class="back-home-btn" href="index.html">← BACK TO HOME</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Sherry's Strolling Diary</span>
+  <span>MADE OF LITTLE MEMORIES.</span>
+  <span>© 2026</span>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button aria-label="關閉" onclick="closeLightbox()">×</button>
+  <img id="lightbox-image" src="" alt="旅行照片">
+</div>
+
+<script>
+/* 0. 最上方瑞士火車調速與暫停控制 */
+const trainEl = document.getElementById("swiss-train");
+const speedBtn = document.getElementById("btn-speed");
+const pauseBtn = document.getElementById("btn-pause");
+
+function toggleTrainSpeed() {
+  const isFast = trainEl.classList.toggle("fast");
+  speedBtn.classList.toggle("active", isFast);
+  speedBtn.textContent = isFast ? "常速" : "加速";
+}
+
+function toggleTrainPause() {
+  const isPaused = trainEl.classList.toggle("paused");
+  pauseBtn.classList.toggle("active", isPaused);
+  pauseBtn.textContent = isPaused ? "開車" : "暫停";
+}
+
+/* 1. 瑞士童話小鎮列車站點與互動地圖同步切換 */
+const villages = [
+  {
+    img: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1000&q=85",
+    code: "STOP 01 / BERNESE OBERLAND",
+    alt: "⛰ ELEVATION 1,034 M",
+    title: "格林德瓦・夢幻山坡木屋",
+    en: "Grindelwald — The Dreamy Slope",
+    desc: "被艾格峰北壁溫柔環抱的山谷小鎮，綠草坡上散落著一棟棟傳統木造小屋。傍晚當暖黃色的燈光在山坡上亮起，就像走進童話故事的插畫裡。",
+    spots: "<strong>✦ 推薦散步路線：</strong>夢幻山坡日落觀景點 → First 懸崖天空步道 → 鎮上百年木屋咖啡館",
+    mapQuery: "Grindelwald,Switzerland",
+    mapLabel: "PINNED: GRINDELWALD, SWITZERLAND",
+    coords: "46.6242° N, 8.0414° E"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=85",
+    code: "STOP 02 / VALLEY OF WATERFALLS",
+    alt: "⛰ ELEVATION 796 M",
+    title: "勞特布龍嫩・72座瀑布小鎮",
+    en: "Lauterbrunnen — Valley of 72 Waterfalls",
+    desc: "夾在陡峭岩壁之間的幽靜山谷，施陶河瀑布從懸崖高處傾瀉而下，小教堂與木屋點綴在草地中央，是魔戒精靈谷的靈感原型。",
+    spots: "<strong>✦ 推薦散步路線：</strong>施陶河瀑布步道 → 溫根（Wengen）景觀火車 → 山谷草地野餐",
+    mapQuery: "Lauterbrunnen,Switzerland",
+    mapLabel: "PINNED: LAUTERBRUNNEN, SWITZERLAND",
+    coords: "46.5935° N, 7.9091° E"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85",
+    code: "STOP 03 / VALAIS ALPS",
+    alt: "⛰ ELEVATION 1,620 M",
+    title: "策馬特・馬特洪峰下的無車山城",
+    en: "Zermatt — Beneath the Matterhorn",
+    desc: "禁止燃油車進入的純淨阿爾卑斯山城，沿著班霍夫大道散步就能抬頭看見標誌性的馬特洪峰，充滿濃厚的歐洲山居氣息。",
+    spots: "<strong>✦ 推薦散步路線：</strong>基希橋日出觀景台 → 戈爾內格拉特登山齒軌火車 → 利菲爾湖倒影",
+    mapQuery: "Zermatt,Switzerland",
+    mapLabel: "PINNED: ZERMATT, SWITZERLAND",
+    coords: "46.0207° N, 7.7491° E"
+  },
+  {
+    img: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=85",
+    code: "STOP 04 / CENTRAL SWITZERLAND",
+    alt: "⛰ ELEVATION 436 M",
+    title: "琉森・中世紀廊橋與琉森湖",
+    en: "Luzern — Lakeside Fairytale",
+    desc: "湖光山色與古典老城交會的優雅城市，走過開滿鮮花的卡貝爾木橋，在湖畔長椅上吹風，享受最悠閒的瑞士午後時光。",
+    spots: "<strong>✦ 推薦散步路線：</strong>卡貝爾木橋與水塔 → 舊城區壁畫廣場 → 琉森湖遊船",
+    mapQuery: "Lucerne,Switzerland",
+    mapLabel: "PINNED: LUZERN, SWITZERLAND",
+    coords: "47.0502° N, 8.3093° E"
+  }
+];
+
+function selectVillage(index) {
+  document.querySelectorAll(".station-btn").forEach((b, i) => {
+    b.classList.toggle("active", i === index);
+  });
+  document.querySelectorAll(".map-tab-btn").forEach((b, i) => {
+    b.classList.toggle("active", i === index);
+  });
+
+  const v = villages[index];
+  document.getElementById("village-img").src = v.img;
+  document.getElementById("village-code").textContent = v.code;
+  document.getElementById("village-alt").textContent = v.alt;
+  document.getElementById("village-title").textContent = v.title;
+  document.getElementById("village-en").textContent = v.en;
+  document.getElementById("village-desc").textContent = v.desc;
+  document.getElementById("village-spots").innerHTML = v.spots;
+
+  document.getElementById("swiss-map").src =
+    `https://maps.google.com/maps?q=${encodeURIComponent(v.mapQuery)}&t=&z=12&ie=UTF8&iwloc=&output=embed`;
+  document.getElementById("map-location-label").textContent = v.mapLabel;
+  document.getElementById("map-coords").textContent = v.coords;
+}
+
+/* 2. 夢想集章清單勾選互動 */
+function toggleWish(card) {
+  card.classList.toggle("checked");
+  const total = document.querySelectorAll(".dream-card").length;
+  const checked = document.querySelectorAll(".dream-card.checked").length;
+  document.getElementById("dream-counter").textContent = `COLLECTED: ${checked} / ${total} WISHES`;
+}
+
+/* 3. 選單與照片放大功能 */
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("show");
+}
+
+function openLightbox(src) {
+  document.getElementById("lightbox-image").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLightbox();
+});
+</script>
+
+</body>
+</html>

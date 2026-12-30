@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>網站主要內容與架構說明 | Sherry's Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #F8F1D9;
+  --paper-dark: #F0E7CE;
+  --paper-light: #FDF9EC;
+  --ink: #39372F;
+  --muted: #8B8273;
+  --red: #A65E49;
+  --green: #66705C;
+  --sea: #4F6D7A;
+  --indigo: #4B5B6E;
+  --alpine: #4A6B6B;
+  --red-soft: rgba(166, 94, 73, .22);
+  --highlight: rgba(218, 179, 102, .38);
+  --line: #DED3B9;
+  --shadow: rgba(70, 54, 32, .13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif TC", serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 關鍵字螢光筆畫線效果 */
+.kw {
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(transparent 52%, var(--highlight) 52%);
+  padding: 0 3px;
+}
+
+/* 導覽列 */
+.site-header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(248, 241, 217, .95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-size: 21px;
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.brand small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav a {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav a:hover,
+.nav a.active { color: var(--red); }
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* 共用容器與元件 */
+.wrap {
+  width: min(1060px, 86%);
+  margin: auto;
+}
+
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.tape {
+  width: 78px;
+  height: 24px;
+  background: var(--red-soft);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 3;
+}
+
+/* 封面橫幅 */
+.page-cover {
+  min-height: 310px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.page-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(32, 27, 22, .42), rgba(32, 27, 22, .62));
+  z-index: 1;
+}
+
+.page-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.2) saturate(.75);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.cover-content .cover-number {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.cover-content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 400;
+  letter-spacing: 3px;
+  margin: 10px 0;
+}
+
+.cover-content p {
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+.content { padding: 65px 0 95px; }
+
+/* 章節快速跳轉書籤 */
+.index-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 50px;
+}
+
+.index-bar a {
+  padding: 9px 16px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.index-bar a:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper-light);
+}
+
+/* 報告區塊卡片 */
+.report-block {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 42px 40px;
+  margin-bottom: 50px;
+  box-shadow: 0 10px 26px var(--shadow);
+  position: relative;
+}
+
+.report-block-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 26px;
+}
+
+.report-block-header h2 {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  margin-top: 6px;
+}
+
+.key-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+.key-bullets li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.key-bullets li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-size: 11px;
+}
+
+/* 01. 規劃概念卡片 */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.concept-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 24px 20px;
+}
+
+.concept-card small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.concept-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.concept-card p {
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--muted);
+}
+
+/* 02. 視覺規範與色彩系統 */
+.design-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.spec-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 24px 22px;
+}
+
+.spec-box h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  letter-spacing: 1px;
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .15);
+}
+
+/* 03. 網站架構樹狀圖 (Sitemap) */
+.sitemap-diagram {
+  background: var(--paper);
+  border: 1px dashed var(--red);
+  padding: 28px 24px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.sitemap-root {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--red);
+  color: var(--paper-light);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.sitemap-branches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.branch-node {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 13px 10px;
+  transition: .3s;
+}
+
+.branch-node:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+.branch-node strong {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.branch-node span {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+/* 04. 各頁面詳細內容與互動功能表格 */
+.pages-table-wrap {
+  overflow-x: auto;
+}
+
+.pages-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pages-table th,
+.pages-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  line-height: 1.95;
+  vertical-align: top;
+}
+
+.pages-table th {
+  background: var(--paper);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--red);
+}
+
+.pages-table tr:hover td {
+  background: rgba(240, 231, 206, .35);
+}
+
+.page-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  color: var(--indigo);
+}
+
+/* 結語手帳便條 */
+.memory-note {
+  position: relative;
+  background: #EDE3C9;
+  padding: 34px;
+  margin-top: 60px;
+  transform: rotate(-.4deg);
+  box-shadow: 0 5px 15px var(--shadow);
+  text-align: center;
+}
+
+.memory-note p {
+  font-size: 14px;
+  line-height: 2.3;
+  max-width: 720px;
+  margin: auto;
+}
+
+.memory-note small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  color: var(--red);
+  margin-top: 14px;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 回首頁按鈕 */
+.back-home-wrap {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  box-shadow: 0 6px 18px var(--shadow);
+  transition: .3s;
+}
+
+.back-home-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper-light);
+  transform: translateY(-3px);
+}
+
+/* 頁尾 */
+footer {
+  padding: 32px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 手機版響應式設計 */
+@media(max-width: 900px) {
+  .site-header { padding: 0 5%; }
+  .menu-button { display: block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav.show { display: flex; }
+
+  .concept-grid { grid-template-columns: 1fr; }
+  .design-spec-grid { grid-template-columns: 1fr; }
+  .sitemap-branches { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 560px) {
+  .wrap { width: 89%; }
+  .brand { font-size: 18px; }
+  .page-cover { min-height: 250px; }
+  .content { padding: 45px 0 65px; }
+  .report-block { padding: 28px 20px; }
+  .sitemap-branches { grid-template-columns: 1fr; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    Sherry's Strolling Diary
+    <small>TRAVEL JOURNAL</small>
+  </a>
+
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="index.html">HOME</a>
+    <a href="about.html" class="active">ABOUT</a>
+    <a href="recommend.html">LINK</a>
+    <a href="tainan.html">台南</a>
+    <a href="yilan.html">宜蘭</a>
+    <a href="penghu.html">澎湖</a>
+    <a href="japan.html">日本</a>
+    <a href="swiss.html">瑞士</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 封面橫幅 -->
+  <div class="page-cover">
+    <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=1500" alt="網站規劃概念與架構說明">
+    <div class="cover-content">
+      <div class="cover-number">PROJECT DOCUMENTATION / ABOUT THIS SITE</div>
+      <h1>Site Architecture</h1>
+      <p>網站規劃概念、主要內容與架構說明</p>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <!-- 章節快速跳轉書籤 -->
+    <nav class="index-bar" aria-label="說明章節目錄">
+      <a href="#concept">01 / 網站規劃概念</a>
+      <a href="#visual-tech">02 / 視覺與技術設計</a>
+      <a href="#architecture">03 / 全站網站架構</a>
+      <a href="#pages-detail">04 / 各分頁內容與互動亮點</a>
+    </nav>
+
+    <!-- 01. 網站規劃概念與核心定位 -->
+    <section class="report-block" id="concept">
+      <div class="tape"></div>
+      <div class="report-block-header">
+        <div class="eyebrow">01 / PLANNING CONCEPT &amp; VISION</div>
+        <h2>網站規劃概念與設計理念</h2>
+      </div>
+
+      <ul class="key-bullets">
+        <li>本網站《<span class="kw">Sherry's Strolling Diary（Film Strip Journal）</span>》以<span class="kw">「復古底片膠卷 × 紙本旅行手帳」</span>為規劃主軸，將台南、宜蘭、澎湖、日本與瑞士五卷旅程編號為 `ROLL NO. 001—005`，串聯成可瀏覽與互動的數位旅行收藏冊。</li>
+        <li>整體敘事參考旅遊圖文誌網站《旅行履行中》（`https://journey.tw/`）在圖文比例、留白呼吸感與分類動線上的優點，並去除商業廣告干擾，加入拍立得相框、和紙膠帶、票根缺口、御朱印章與航空郵簡等手作細節。</li>
+      </ul>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <small>CONCEPT 01 / METAPHOR</small>
+          <h4><span class="kw">底片與手帳拼貼語彙</span></h4>
+          <p>以微傾拍立得卡片、半透明紙膠帶（`.tape`）、橫向 `35MM` 底片牆與手寫結語便條，營造翻閱實體旅行相簿的溫度。</p>
+        </div>
+
+        <div class="concept-card">
+          <small>CONCEPT 02 / PALETTE</small>
+          <h4><span class="kw">一地一色的情緒識別</span></h4>
+          <p>全站共用暖米色紙張基底，再依目的地切換點綴色：台南磚紅、宜蘭山綠、澎湖海藍、日本冬靛與瑞士松綠。</p>
+        </div>
+
+        <div class="concept-card">
+          <small>CONCEPT 03 / INTERACTION</small>
+          <h4><span class="kw">依主題客製的互動元件</span></h4>
+          <p>使用原生 HTML、CSS 與 JavaScript 為每個地區設計對應場景的動態特效與互動小機關，避免所有分頁千篇一律。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. 視覺規範與前端技術實作 -->
+    <section class="report-block" id="visual-tech">
+      <div class="tape"></div>
+      <div class="report-block-header">
+        <div class="eyebrow">02 / VISUAL SYSTEM &amp; FRONTEND TECH</div>
+        <h2>視覺設計規範與技術架構</h2>
+      </div>
+
+      <div class="design-spec-grid">
+        <div class="spec-box">
+          <h4>色彩變數（`:root`）與字體層級</h4>
+          <ul class="key-bullets">
+            <li>以 CSS 自訂屬性統一管理紙張三階色調（`#F8F1D9`、`#F0E7CE`、`#FDF9EC`）與墨灰主文字（`#39372F`）。</li>
+            <li>字體搭配 <span class="kw">Noto Serif TC</span>（中文內文）、<span class="kw">Playfair Display</span>（英文封面與引言）及 <span class="kw">DM Mono</span>（膠卷編號與標籤）。</li>
+          </ul>
+          <div class="swatch-row">
+            <div class="swatch"><span class="swatch-dot" style="background:#F8F1D9;"></span>#F8F1D9 紙張底色</div>
+            <div class="swatch"><span class="swatch-dot" style="background:#A65E49;"></span>#A65E49 台南磚紅</div>
+            <div class="swatch"><span class="swatch-dot" style="background:#66705C;"></span>#66705C 宜蘭山綠</div>
+            <div class="swatch"><span class="swatch-dot" style="background:#4F6D7A;"></span>#4F6D7A 澎湖海藍</div>
+            <div class="swatch"><span class="swatch-dot" style="background:#4B5B6E;"></span>#4B5B6E 日本冬靛</div>
+            <div class="swatch"><span class="swatch-dot" style="background:#4A6B6B;"></span>#4A6B6B 瑞士松綠</div>
+          </div>
+        </div>
+
+        <div class="spec-box">
+          <h4>版面佈局、多媒體與 RWD 響應式</h4>
+          <ul class="key-bullets">
+            <li>整合 <span class="kw">CSS Grid 與 Flexbox</span> 排版，於 `900px` 與 `560px` 斷點自動切換手機版漢堡選單（`.menu-button`）與單欄版面。</li>
+            <li>多媒體支援本地 `images/`、`videos/` HTML5 `<video>` 播放器、YouTube Shorts 外連卡片，以及支援 `ESC` 關閉的 <span class="kw">Lightbox 燈箱放大檢視</span>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. 全站網站架構 (Sitemap) -->
+    <section class="report-block" id="architecture">
+      <div class="tape"></div>
+      <div class="report-block-header">
+        <div class="eyebrow">03 / INFORMATION ARCHITECTURE (SITEMAP)</div>
+        <h2>全站網站架構與導覽動線</h2>
+      </div>
+
+      <ul class="key-bullets">
+        <li>全站採<span class="kw">扁平化星狀導覽架構</span>：頂部黏性導覽列（`HOME`、`ABOUT`、`LINK` 與五個旅遊地點連結）固定於所有頁面頂端，使用者可隨時跨頁切換，各內頁底部亦配置 `← BACK TO HOME` 返回首頁按鈕。</li>
+      </ul>
+
+      <div class="sitemap-diagram">
+        <div class="sitemap-root">index.html — 首頁（純淨輪播 × 五卷底片收藏冊 × 年度回顧 × 航空明信片牆）</div>
+        <div class="sitemap-branches">
+          <a class="branch-node" href="about.html">
+            <strong>about.html (ABOUT)</strong>
+            <span>網站規劃概念與架構說明</span>
+          </a>
+          <a class="branch-node" href="recommend.html">
+            <strong>recommend.html (LINK)</strong>
+            <span>推薦網站製作分析（journey.tw）</span>
+          </a>
+          <a class="branch-node" href="tainan.html">
+            <strong>tainan.html (ROLL 001)</strong>
+            <span>台南・慢步調的日常</span>
+          </a>
+          <a class="branch-node" href="yilan.html">
+            <strong>yilan.html (ROLL 002)</strong>
+            <span>宜蘭・山海之間</span>
+          </a>
+          <a class="branch-node" href="penghu.html">
+            <strong>penghu.html (ROLL 003)</strong>
+            <span>澎湖・夏日海島</span>
+          </a>
+          <a class="branch-node" href="japan.html">
+            <strong>japan.html (ROLL 004)</strong>
+            <span>日本・冬日物語</span>
+          </a>
+          <a class="branch-node" href="swiss.html">
+            <strong>swiss.html (ROLL 005)</strong>
+            <span>瑞士・走進童話</span>
+          </a>
+          <div class="branch-node" style="border-style: dashed;">
+            <strong>images/ &amp; videos/</strong>
+            <span>照片與旅遊短片素材目錄</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. 各頁面主要內容與專屬互動功能明細 -->
+    <section class="report-block" id="pages-detail">
+      <div class="tape"></div>
+      <div class="report-block-header">
+        <div class="eyebrow">04 / PAGE CONTENT &amp; INTERACTIVE FEATURES</div>
+        <h2>此次製作網站之主要內容與各頁特色</h2>
+      </div>
+
+      <div class="pages-table-wrap">
+        <table class="pages-table">
+          <thead>
+            <tr>
+              <th style="width: 155px;">連結 / 檔名</th>
+              <th style="width: 170px;">頁面名稱</th>
+              <th>主要內容與專屬設計／互動功能</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="page-tag">index.html</span></td>
+              <td><strong>旅行手帳首頁</strong></td>
+              <td>頂部<span class="kw">純淨照片輪播</span>（支援自動切換、左右箭頭與鍵盤方向鍵）；五卷旅行底片收藏卡采上三下二置中排列；<span class="kw">Super 8 膠卷放映窗</span>連結 2026 年度回顧短片；專題雙書籤入口；以及附郵票郵戳與即時留言上牆功能的<span class="kw">航空郵簡明信片回饋表單</span>。</td>
+            </tr>
+            <tr>
+              <td><span class="page-tag">about.html</span></td>
+              <td><strong>網站規劃與架構</strong></td>
+              <td>即本頁（導覽列 `ABOUT`），完整彙整網站企劃理念、色彩字體規範、全站網站地圖與 8 個頁面的內容及互動功能對照。</td>
+            </tr>
+            <tr>
+              <td><span class="page-tag">recommend.html</span></td>
+              <td><strong>網站製作分析</strong></td>
+              <td>導覽列 `LINK`，以旅遊圖文誌《旅行履行中》（`https://journey.tw/`）為對象，以螢光重點條列分析設計架構、推薦原因與優缺點。</td>
+            </tr>
+            <tr>
+              <td><span class="page-tag">tainan.html</span></td>
+              <td><strong>台南・慢步調日常</strong></td>
+              <td>封面下方配置壓花玻璃底紋與搖曳紅燈籠的<span class="kw">台南景點跑馬燈</span>；內含 YouTube Shorts 短片卡、三張旅途亮點卡、兩日行程、<span class="kw">6 枚可點擊蓋章的府城散步集章卡</span>、6 格拍立得寫真牆與 35mm 底片牆。</td>
+            </tr>
+            <tr>
+              <td><span class="page-tag">yilan.html</span></td>
+              <td><strong>宜蘭・山海之間</strong></td>
+              <td>以<span class="kw">半圓缺口與虛線條碼票根</span>呈現彈跳工廠、沙灘車、斑比山丘三日體驗，搭配 HTML5 內嵌影片播放器（《無終止的喝》）與底片牆。</td>
+            </tr>
+            <tr>
+              <td><span class="page-tag">penghu.html</span></td>
+              <td><strong>澎湖・夏日海島</strong></td>
+              <td>設計<span class="kw">四日海島航海日誌索引分頁</span>（風櫃洞、二崁聚落、吉貝嶼、摩西分海）；夜空紀念卡內建 <span class="kw">Canvas 互動煙火特效</span>（支援點擊施放、連發與暫停）；並含內嵌影片播放器與底片牆。</td>
+            </tr>
+            <tr>
+              <td><span class="page-tag">japan.html</span></td>
+              <td><strong>日本・冬日物語</strong></td>
+              <td>全螢幕 <span class="kw">Canvas 飄雪特效</span>（導覽列附 `SNOW ON / OFF` 開關）；四地<span class="kw">氣溫與穿搭紀錄儀（支援 °C / °F 換算）</span>；蓋有朱紅方印的四日御朱印帳（郡上八幡、兼六園、飛驒高山、名古屋城）與可切換的繪馬小筆記。</td>
+            </tr>
+            <tr>
+              <td><span class="page-tag">swiss.html</span></td>
+              <td><strong>瑞士・走進童話</strong></td>
+              <td>頂部配置可調速與暫停的<span class="kw">行駛中瑞士景觀火車動畫</span>；四站列車路線（格林德瓦、勞特布龍嫩、策馬特、琉森）與 <span class="kw">Google Maps 內嵌地圖連動定位</span>；以及可點擊勾選並即時統計的 6 項夢想集章清單。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 結語 -->
+    <div class="memory-note">
+      <div class="tape"></div>
+      <p>
+       Records originate from life; life stems from records.
+      </p>
+      <small>SHERRY'S STROLLING DIARY — PROJECT DOCUMENTATION</small>
+    </div>
+
+    <!-- 回首頁按鈕 -->
+    <div class="back-home-wrap">
+      <a class="back-home-btn" href="index.html">← BACK TO HOME</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Sherry's Strolling Diary</span>
+  <span>MADE OF LITTLE MEMORIES.</span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

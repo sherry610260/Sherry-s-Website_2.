@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>網站製作分析 | Sherry's Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #F8F1D9;
+  --paper-dark: #F0E7CE;
+  --paper-light: #FDF9EC;
+  --ink: #39372F;
+  --muted: #8B8273;
+  --red: #A65E49;
+  --sage: #5E6B56;
+  --red-soft: rgba(166, 94, 73, .22);
+  --highlight: rgba(218, 179, 102, .38);
+  --line: #DED3B9;
+  --shadow: rgba(70, 54, 32, .13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif TC", serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 關鍵字螢光筆畫線效果 */
+.kw {
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(transparent 52%, var(--highlight) 52%);
+  padding: 0 3px;
+}
+
+/* 導覽列 */
+.site-header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(248,241,217,.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-size: 21px;
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.brand small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav a {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav a:hover,
+.nav a.active { color: var(--red); }
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* 共用容器與元件 */
+.wrap {
+  width: min(1020px, 86%);
+  margin: auto;
+}
+
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.tape {
+  width: 78px;
+  height: 24px;
+  background: var(--red-soft);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 3;
+}
+
+/* 封面橫幅 */
+.page-cover {
+  min-height: 290px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.page-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(32,27,22,.45),rgba(32,27,22,.62));
+  z-index: 1;
+}
+
+.page-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.2) saturate(.75);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.cover-content .cover-number {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.cover-content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 6vw, 62px);
+  font-weight: 400;
+  letter-spacing: 3px;
+  margin: 10px 0;
+}
+
+.cover-content p {
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+.content { padding: 65px 0 90px; }
+
+/* 章節快速書籤 */
+.index-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.index-bar a {
+  padding: 9px 16px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.index-bar a:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper-light);
+}
+
+/* 01. 推薦網站基本檔案卡 */
+.profile-card {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 38px 40px;
+  box-shadow: 0 12px 28px var(--shadow);
+  position: relative;
+  margin-bottom: 50px;
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.profile-card h2 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  margin: 8px 0 14px;
+}
+
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.meta-table td {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+  line-height: 1.8;
+}
+
+.meta-table td:first-child {
+  width: 115px;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--red);
+}
+
+.url-link {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.visit-box {
+  background: var(--paper);
+  border: 1px dashed var(--red);
+  padding: 26px 20px;
+  text-align: center;
+}
+
+.visit-box span {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.visit-box h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.visit-btn {
+  display: inline-block;
+  padding: 11px 22px;
+  background: var(--red);
+  color: var(--paper-light);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.visit-btn:hover {
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* 分析區塊共用樣式 */
+.report-block {
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 38px 40px;
+  margin-bottom: 45px;
+  box-shadow: 0 8px 22px var(--shadow);
+  position: relative;
+}
+
+.report-block-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.report-block-header h2 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+/* 精簡條列清單 */
+.key-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 2.1;
+}
+
+.key-bullets li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.key-bullets li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--red);
+  font-size: 11px;
+}
+
+/* 架構三層卡片 */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.arch-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 20px 18px;
+}
+
+.arch-item small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+
+.arch-item h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.arch-item p {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+/* 優缺點雙欄 */
+.pros-cons-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+.pc-column {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 26px 22px;
+}
+
+.pc-column.pros { border-top: 4px solid var(--sage); }
+.pc-column.cons { border-top: 4px solid var(--red); }
+
+.pc-badge {
+  display: inline-block;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+
+.pros .pc-badge {
+  background: rgba(94, 107, 86, .16);
+  color: var(--sage);
+}
+
+.cons .pc-badge {
+  background: rgba(166, 94, 73, .16);
+  color: var(--red);
+}
+
+.pc-column h3 {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.pc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pc-list li {
+  background: var(--paper-light);
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* 回首頁按鈕 */
+.back-home-wrap {
+  margin-top: 55px;
+  text-align: center;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  box-shadow: 0 6px 18px var(--shadow);
+  transition: .3s;
+}
+
+.back-home-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper-light);
+  transform: translateY(-3px);
+}
+
+/* 頁尾 */
+footer {
+  padding: 32px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 手機版響應式設計 */
+@media(max-width: 900px) {
+  .site-header { padding: 0 5%; }
+  .menu-button { display: block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav.show { display: flex; }
+
+  .profile-card { grid-template-columns: 1fr; padding: 30px 24px; }
+  .arch-grid { grid-template-columns: 1fr; }
+  .pros-cons-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 560px) {
+  .wrap { width: 89%; }
+  .brand { font-size: 18px; }
+  .page-cover { min-height: 240px; }
+  .content { padding: 45px 0 65px; }
+  .report-block { padding: 26px 20px; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    Sherry's Strolling Diary
+    <small>TRAVEL JOURNAL</small>
+  </a>
+
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="recommend.html" class="active">LINK</a>
+    <a href="tainan.html">台南</a>
+    <a href="yilan.html">宜蘭</a>
+    <a href="penghu.html">澎湖</a>
+    <a href="japan.html">日本</a>
+    <a href="swiss.html">瑞士</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 封面橫幅 -->
+  <div class="page-cover">
+    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1500" alt="網站製作分析">
+    <div class="cover-content">
+      <div class="cover-number">WEB DESIGN ANALYSIS / CASE STUDY</div>
+      <h1>Web Design Review</h1>
+      <p>網站製作分析與設計類型推薦</p>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <!-- 快速跳轉書籤 -->
+    <nav class="index-bar" aria-label="分析章節目錄">
+      <a href="#basic-info">01 / 基本資訊</a>
+      <a href="#architecture">02 / 架構與內容</a>
+      <a href="#reason">03 / 推薦原因</a>
+      <a href="#pros-cons">04 / 優缺點分析</a>
+    </nav>
+
+    <!-- 01. 推薦網站基本資訊 -->
+    <section class="profile-card" id="basic-info">
+      <div class="tape"></div>
+      <div>
+        <div class="eyebrow">01 / RECOMMENDED WEBSITE</div>
+        <h2>旅行履行中</h2>
+        <table class="meta-table">
+          <tr>
+            <td>設計類型</td>
+            <td><span class="kw">旅遊生活雜誌／圖文誌型網站設計</span></td>
+          </tr>
+          <tr>
+            <td>網站名稱</td>
+            <td><span class="kw">旅行履行中（Journey.tw）</span></td>
+          </tr>
+          <tr>
+            <td>網站網址</td>
+            <td><a class="url-link" href="https://journey.tw/" target="_blank" rel="noopener noreferrer">https://journey.tw/</a></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="visit-box">
+        <span>REFERENCE SITE</span>
+        <h3>journey.tw</h3>
+        <a class="visit-btn" href="https://journey.tw/" target="_blank" rel="noopener noreferrer">瀏覽原網站 ↗</a>
+      </div>
+    </section>
+
+    <!-- 02. 網站設計架構及內容說明 -->
+    <section class="report-block" id="architecture">
+      <div class="tape"></div>
+      <div class="report-block-header">
+        <div class="eyebrow">02 / ARCHITECTURE &amp; CONTENT</div>
+        <h2>網站設計架構及內容說明</h2>
+      </div>
+
+      <ul class="key-bullets">
+        <li>以<span class="kw">「地理區域」與「旅行主題」為雙軸資訊架構</span>，涵蓋台灣各縣市與海外國家遊記攻略。</li>
+        <li>整體版面採<span class="kw">圖文並重、雜誌化排版</span>，將景點攝影、路線規劃與實用資訊整合為易讀的數位刊物。</li>
+      </ul>
+
+      <div class="arch-grid">
+        <div class="arch-item">
+          <small>STRUCTURE 01</small>
+          <h4><span class="kw">階層式導覽列</span></h4>
+          <p>頂部依國內外地區分層，搭配<span class="kw">站內關鍵字搜尋</span>，快速定位目的地。</p>
+        </div>
+
+        <div class="arch-item">
+          <small>STRUCTURE 02</small>
+          <h4><span class="kw">卡片式網格排版</span></h4>
+          <p>首頁以大圖焦點結合<span class="kw">多欄圖文卡片</span>，清楚呈現縮圖、分類標籤與標題。</p>
+        </div>
+
+        <div class="arch-item">
+          <small>STRUCTURE 03</small>
+          <h4><span class="kw">模組化攻略內頁</span></h4>
+          <p>單欄沉浸閱讀，文末統一整理<span class="kw">交通、地址與營業時間</span>資訊卡。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. 為何成為我想推薦或喜愛之網站 -->
+    <section class="report-block" id="reason">
+      <div class="tape"></div>
+      <div class="report-block-header">
+        <div class="eyebrow">03 / WHY I LOVE THIS SITE</div>
+        <h2>為何成為我想推薦或喜愛之網站</h2>
+      </div>
+
+      <ul class="key-bullets">
+        <li>兼具<span class="kw">獨立雜誌的視覺美感</span>與<span class="kw">旅遊工具書的實用條理</span>，版面乾淨不雜亂。</li>
+        <li>善用<span class="kw">淺色留白與統一攝影色調</span>，讓閱讀遊記成為一種放鬆、有溫度的體驗。</li>
+        <li>也是我製作個人網站 Sherry's Strolling Diary 時，在<span class="kw">圖文比例與分類動線</span>上的重要參考靈感。</li>
+      </ul>
+    </section>
+
+    <!-- 04. 從網站設計角度說明其優點及缺點 -->
+    <section class="report-block" id="pros-cons">
+      <div class="tape"></div>
+      <div class="report-block-header">
+        <div class="eyebrow">04 / DESIGN PROS &amp; CONS</div>
+        <h2>網站設計角度之優點及缺點</h2>
+      </div>
+
+      <div class="pros-cons-grid">
+        <!-- 優點 -->
+        <div class="pc-column pros">
+          <span class="pc-badge">STRENGTHS</span>
+          <h3>設計優點</h3>
+          <ul class="pc-list">
+            <li><span class="kw">視覺留白與字級層次佳</span>：段落行距寬鬆、圖片比例統一，長時間閱讀不易疲勞。</li>
+            <li><span class="kw">資訊收斂與目錄導引明確</span>：內建文章目錄與文末結構化資訊卡，查找效率高。</li>
+            <li><span class="kw">RWD 響應式體驗完善</span>：手機瀏覽自動轉為單欄卡片，適合旅途中即時操作。</li>
+          </ul>
+        </div>
+
+        <!-- 缺點 -->
+        <div class="pc-column cons">
+          <span class="pc-badge">LIMITATIONS</span>
+          <h3>設計缺點</h3>
+          <ul class="pc-list">
+            <li><span class="kw">商業廣告版位干擾視覺</span>：段落間穿插自動廣告，容易打斷原本優雅的閱讀節奏。</li>
+            <li><span class="kw">缺乏進階多條件篩選</span>：文章庫龐大，若無明確關鍵字，難以依季節或天數過濾舊文。</li>
+            <li><span class="kw">首頁資訊密度偏高</span>：同時呈現最新、熱門與分類區塊，初次造訪較難一眼聚焦。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 回首頁按鈕 -->
+    <div class="back-home-wrap">
+      <a class="back-home-btn" href="index.html">← BACK TO HOME</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Sherry's Strolling Diary</span>
+  <span>WEB DESIGN CASE STUDY.</span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

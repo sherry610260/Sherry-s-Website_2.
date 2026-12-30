@@ -1,0 +1,1315 @@
+<!DOCTYPE html<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台南・慢步調的日常 | Sherry's Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #F8F1D9;
+  --paper-dark: #F0E7CE;
+  --paper-light: #FDF9EC;
+  --ink: #39372F;
+  --muted: #8B8273;
+  --red: #A65E49;
+  --green: #66705C;
+  --gold: #B6894A;
+  --line: #DED3B9;
+  --shadow: rgba(70, 54, 32, .13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Serif TC", serif;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* 導覽列 */
+.site-header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(248,241,217,.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font-size: 21px;
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.brand small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav a {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav a:hover,
+.nav a.active { color: var(--red); }
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+}
+
+/* =========================================
+   大圖片下方：台南老屋窗花與紅燈籠散步跑馬燈
+   ========================================= */
+.tainan-marquee-bar {
+  position: relative;
+  height: 54px;
+  background-color: #EFE5C8;
+  /* 復古十字海棠壓花玻璃底紋 */
+  background-image:
+    radial-gradient(circle, rgba(166, 94, 73, .14) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(166, 94, 73, .08) 1px, transparent 1px),
+    linear-gradient(rgba(166, 94, 73, .08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.lantern-badge {
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+  height: 100%;
+  padding: 0 22px 0 7%;
+  background: var(--paper-light);
+  border-right: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+/* 迷你搖曳紅燈籠圖示 */
+.mini-lantern {
+  display: inline-block;
+  width: 14px;
+  height: 18px;
+  background: var(--red);
+  border-radius: 6px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+  transform-origin: top center;
+  animation: lanternSway 2.6s ease-in-out infinite;
+}
+
+.mini-lantern::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 4px;
+  background: var(--gold);
+}
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.marquee-track-wrap {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-left: 24px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--ink);
+  animation: tainanScroll 28s linear infinite;
+}
+
+.tainan-marquee-bar:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-sep {
+  color: var(--red);
+  font-size: 11px;
+}
+
+@keyframes tainanScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 共用容器與文字 */
+.wrap {
+  width: min(1100px, 86%);
+  margin: auto;
+}
+
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.section-title {
+  font-size: clamp(27px, 4vw, 43px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  line-height: 1.5;
+}
+
+.tape {
+  width: 78px;
+  height: 24px;
+  background: rgba(192,174,137,.48);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  z-index: 3;
+}
+
+.film-label {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* 內頁封面 */
+.page-cover {
+  min-height: 350px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.page-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(28,29,24,.3),rgba(28,29,24,.45));
+  z-index: 1;
+}
+
+.page-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.15) saturate(.7);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cover-content .cover-number {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.cover-content h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(45px, 7vw, 75px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin: 12px 0;
+}
+
+.cover-content p {
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+.content { padding: 80px 0 100px; }
+
+.page-intro {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.page-intro p {
+  max-width: 600px;
+  margin: 15px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.4;
+}
+
+/* 顯眼置頂：影片連結點擊處 */
+.video-section {
+  margin-bottom: 85px;
+  background: var(--paper-dark);
+  padding: 46px 48px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 28px rgba(70, 54, 32, .07);
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 44px;
+  align-items: center;
+  position: relative;
+}
+
+.video-badge-tag {
+  display: inline-block;
+  background: var(--red);
+  color: var(--paper-light);
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 5px 12px;
+  margin-bottom: 14px;
+}
+
+.video-card {
+  position: relative;
+  display: block;
+  background: var(--paper-light);
+  padding: 12px 12px 34px;
+  box-shadow: 0 12px 28px var(--shadow);
+  transform: rotate(-1.5deg);
+  transition: .35s;
+}
+
+.video-card:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.video-thumb {
+  position: relative;
+  height: 255px;
+  overflow: hidden;
+  background: #292822;
+}
+
+.video-thumb img {
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.15) saturate(.78) brightness(.88);
+  transition: .4s;
+}
+
+.video-card:hover .video-thumb img {
+  transform: scale(1.05);
+  filter: sepia(.1) saturate(.85) brightness(.95);
+}
+
+.play-badge {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: rgba(253, 249, 236, .95);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  padding-left: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  transition: .3s;
+}
+
+.video-card:hover .play-badge {
+  background: var(--red);
+  color: var(--paper-light);
+  transform: scale(1.1);
+}
+
+.video-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.video-copy h3 {
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.video-copy p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.4;
+}
+
+.video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 13px 28px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: var(--paper-light);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.video-btn:hover {
+  background: transparent;
+  color: var(--red);
+}
+
+/* 網頁特色（旅途亮點卡片） */
+.features-section {
+  margin-bottom: 85px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.feature-card {
+  background: var(--paper-light);
+  padding: 36px 26px 30px;
+  box-shadow: 0 7px 20px var(--shadow);
+  position: relative;
+  border: 1px solid var(--line);
+  transition: .35s;
+}
+
+.feature-card:nth-child(odd) { transform: rotate(-.8deg); }
+.feature-card:nth-child(even) { transform: rotate(.8deg); }
+.feature-card:hover { transform: translateY(-6px) rotate(0deg); }
+
+.feature-num {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--muted);
+}
+
+/* 行程區塊 */
+.itinerary {
+  max-width: 850px;
+  margin: auto;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 35px;
+  padding: 35px 0;
+  border-top: 1px solid var(--line);
+}
+
+.day:last-child { border-bottom: 1px solid var(--line); }
+
+.day-date {
+  font-family: "Playfair Display", serif;
+  color: var(--red);
+  font-size: 25px;
+}
+
+.day-date small {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.day-info h3 {
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.day-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.4;
+}
+
+.day-route {
+  color: var(--red) !important;
+  margin-bottom: 8px;
+}
+
+/* =========================================
+   台南老屋集章明信片卡（互動點擊蓋印章）
+   ========================================= */
+.stamp-rally-section {
+  margin-top: 85px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  padding: 48px 42px;
+  box-shadow: 0 10px 28px var(--shadow);
+  position: relative;
+}
+
+.stamp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.stamp-counter-pill {
+  padding: 8px 16px;
+  background: var(--paper);
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.stamp-slot {
+  background: var(--paper);
+  border: 1px dashed var(--muted);
+  padding: 22px 18px;
+  text-align: center;
+  position: relative;
+  transition: .3s;
+}
+
+.stamp-slot:hover {
+  transform: translateY(-3px);
+  border-color: var(--red);
+}
+
+.stamp-slot.stamped {
+  background: var(--paper-light);
+  border: 1px solid var(--red);
+}
+
+.stamp-circle {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 2px dashed var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  color: var(--muted);
+  transition: .35s;
+}
+
+.stamp-slot.stamped .stamp-circle {
+  border: 2.5px solid var(--red);
+  color: var(--red);
+  font-weight: 600;
+  background: rgba(166, 94, 73, .07);
+  transform: rotate(-8deg) scale(1.04);
+  box-shadow: inset 0 0 0 2px var(--paper-light), inset 0 0 0 3px rgba(166, 94, 73, .45);
+}
+
+.stamp-slot.stamped:nth-child(even) .stamp-circle {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(102, 112, 92, .08);
+  transform: rotate(7deg) scale(1.04);
+  box-shadow: inset 0 0 0 2px var(--paper-light), inset 0 0 0 3px rgba(102, 112, 92, .45);
+}
+
+.stamp-slot h4 {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.stamp-slot small {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.stamp-note-bar {
+  background: var(--paper-dark);
+  border-left: 3px solid var(--red);
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 多格拍立得相片牆 */
+.photo-scrapbook {
+  margin-top: 85px;
+}
+
+.scrapbook-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+.scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 28px;
+}
+
+.polaroid-slot {
+  background: var(--paper-light);
+  padding: 12px 12px 24px;
+  box-shadow: 0 8px 22px var(--shadow);
+  position: relative;
+  cursor: zoom-in;
+  transition: .35s;
+}
+
+.polaroid-slot:nth-child(3n+1) { transform: rotate(-1.2deg); }
+.polaroid-slot:nth-child(3n+2) { transform: rotate(1deg); }
+.polaroid-slot:nth-child(3n) { transform: rotate(-.6deg); }
+
+.polaroid-slot:hover {
+  transform: translateY(-6px) rotate(0deg);
+  z-index: 5;
+}
+
+.polaroid-img-box {
+  height: 230px;
+  overflow: hidden;
+  background: var(--paper-dark);
+}
+
+.polaroid-img-box img {
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.14) saturate(.8);
+  transition: .4s;
+}
+
+.polaroid-slot:hover .polaroid-img-box img {
+  transform: scale(1.06);
+}
+
+.polaroid-meta {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.polaroid-meta span {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.polaroid-meta p {
+  font-family: "Playfair Display", "Noto Serif TC", serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* 底片牆 */
+.film-section { margin-top: 85px; }
+
+.film-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.film-strip {
+  background: #292822;
+  padding: 22px 12px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  position: relative;
+}
+
+.film-strip::before,
+.film-strip::after {
+  content: "▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  color: #e7dfce;
+  font-size: 12px;
+  letter-spacing: 5px;
+  white-space: nowrap;
+  line-height: 12px;
+}
+
+.film-strip::before { top: 4px; }
+.film-strip::after { bottom: 4px; }
+
+.film-frame {
+  flex: 0 0 220px;
+  height: 155px;
+  margin: 8px 0;
+  cursor: zoom-in;
+  overflow: hidden;
+  border: 3px solid #292822;
+}
+
+.film-frame img {
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.18) saturate(.75);
+  transition: .4s;
+}
+
+.film-frame:hover img { transform: scale(1.08); }
+
+/* 手帳文字 */
+.memory-note {
+  position: relative;
+  background: #EDE3C9;
+  padding: 35px;
+  margin-top: 75px;
+  transform: rotate(-.5deg);
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+.memory-note p {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 20px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.memory-note small {
+  display: block;
+  text-align: center;
+  font-family: "DM Mono", monospace;
+  color: var(--red);
+  margin-top: 15px;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 回首頁功能區塊 */
+.back-home-wrap {
+  margin-top: 65px;
+  text-align: center;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 34px;
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  box-shadow: 0 6px 18px var(--shadow);
+  transition: .3s;
+}
+
+.back-home-btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper-light);
+  transform: translateY(-3px);
+}
+
+/* 照片放大 Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(22,21,18,.92);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: min(850px, 90vw);
+  max-height: 85vh;
+  object-fit: contain;
+  border: 12px solid var(--paper-light);
+  border-bottom-width: 35px;
+}
+
+.lightbox button {
+  position: absolute;
+  right: 35px;
+  top: 25px;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 35px;
+}
+
+/* 頁尾 */
+footer {
+  padding: 35px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* 手機版響應式設計 */
+@media(max-width: 900px) {
+  .site-header { padding: 0 5%; }
+  .menu-button { display: block; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav.show { display: flex; }
+
+  .lantern-badge { padding: 0 14px 0 5%; }
+  .video-section { grid-template-columns: 1fr; padding: 32px 24px; gap: 30px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .stamp-grid { grid-template-columns: repeat(2, 1fr); }
+  .scrapbook-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 560px) {
+  .wrap { width: 89%; }
+  .brand { font-size: 18px; }
+  .page-cover { min-height: 270px; }
+  .content { padding: 55px 0 70px; }
+
+  .day {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .day-date { font-size: 21px; }
+  .video-thumb { height: 200px; }
+  .stamp-rally-section { padding: 32px 20px; }
+  .stamp-grid { grid-template-columns: 1fr; }
+  .scrapbook-grid { grid-template-columns: 1fr; }
+  .polaroid-img-box { height: 250px; }
+  footer { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    Sherry's Strolling Diary
+    <small>TRAVEL JOURNAL</small>
+  </a>
+
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="nav">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="recommend.html">LINK</a>
+    <a href="tainan.html" class="active">台南</a>
+    <a href="yilan.html">宜蘭</a>
+    <a href="penghu.html">澎湖</a>
+    <a href="japan.html">日本</a>
+    <a href="swiss.html">瑞士</a>
+  </nav>
+</header>
+
+<!-- 台南頁面內容 -->
+<main id="tainan">
+  <div class="page-cover">
+    <img src="images/tainan_1.jpg" alt="Tainan">
+    <div class="cover-content">
+      <div class="cover-number">ROLL NO. 001 / TAIWAN</div>
+      <h1>Tainan</h1>
+      <p>台南・慢步調的日常</p>
+    </div>
+  </div>
+
+  <!-- 大圖片下方：台南老屋窗花與紅燈籠散步跑馬燈 -->
+  <div class="tainan-marquee-bar" aria-label="台南老屋散步景點跑馬燈">
+    <div class="lantern-badge">
+      <span class="mini-lantern" aria-hidden="true"></span>
+      <span>TAINAN STROLL</span>
+    </div>
+
+    <div class="marquee-track-wrap">
+      <div class="marquee-track">
+        <span>國華街小吃</span><span class="marquee-sep">✦</span>
+        <span>又又美 photo shop</span><span class="marquee-sep">✦</span>
+        <span>KADOYA 沏茶店</span><span class="marquee-sep">✦</span>
+        <span>漁光島夕陽</span><span class="marquee-sep">✦</span>
+        <span>花園夜市</span><span class="marquee-sep">✦</span>
+        <span>牛家莊牛肉湯</span><span class="marquee-sep">✦</span>
+        <span>藍曬圖文創園區</span><span class="marquee-sep">✦</span>
+        <span>旭峰號老屋</span><span class="marquee-sep">✦</span>
+        <span>鼎富發</span><span class="marquee-sep">✦</span>
+        <span>美雪冰果室</span><span class="marquee-sep">✦</span>
+        <span>情懷合作社</span><span class="marquee-sep">✦</span>
+        <span>衝擊商店</span><span class="marquee-sep">✦</span>
+        <!-- 無縫銜接重複段 -->
+        <span>國華街小吃</span><span class="marquee-sep">✦</span>
+        <span>又又美 photo shop</span><span class="marquee-sep">✦</span>
+        <span>KADOYA 沏茶店</span><span class="marquee-sep">✦</span>
+        <span>漁光島夕陽</span><span class="marquee-sep">✦</span>
+        <span>花園夜市</span><span class="marquee-sep">✦</span>
+        <span>牛家莊牛肉湯</span><span class="marquee-sep">✦</span>
+        <span>藍曬圖文創園區</span><span class="marquee-sep">✦</span>
+        <span>旭峰號老屋</span><span class="marquee-sep">✦</span>
+        <span>鼎富發</span><span class="marquee-sep">✦</span>
+        <span>美雪冰果室</span><span class="marquee-sep">✦</span>
+        <span>情懷合作社</span><span class="marquee-sep">✦</span>
+        <span>衝擊商店</span><span class="marquee-sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap content">
+    <div class="page-intro">
+      <div class="eyebrow">A LITTLE TRIP TO THE SOUTH</div>
+      <h2 class="section-title">台南・慢步調的日常</h2>
+      <p>走進台南的巷弄，從街邊美食到特色小店，收藏這座城市獨有的生活節奏。</p>
+    </div>
+
+    <!-- 顯眼置頂：影片連結點擊處 -->
+    <section class="video-section">
+      <a class="video-card" href="https://youtube.com/shorts/JI1afud3PQ0?feature=share" target="_blank" rel="noopener">
+        <div class="tape"></div>
+        <div class="video-thumb">
+          <img src="images/tainan_10.jpg" alt="台南旅行動態短片封面">
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="video-caption">
+          <span>IG REELS / 00:45</span>
+          <span>CLICK TO WATCH ↗</span>
+        </div>
+      </a>
+
+      <div class="video-copy">
+        <div class="video-badge-tag">★ FEATURED TRAVEL REEL</div>
+        <h3>把台南的風與光影，剪進短片裡。</h3>
+        <p>
+          除了靜態的底片與文字，也把這兩天在巷弄散步、海邊吹風的片段剪成了 IG 短片。點擊左側拍立得封面或下方按鈕，一起重溫這段慢步調的旅程。
+        </p>
+        <a class="video-btn" href="https://youtube.com/shorts/JI1afud3PQ0?feature=share" target="_blank" rel="noopener">
+          ▶ WATCH TAINAN REEL ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- 網頁特色：旅途亮點卡片 -->
+    <section class="features-section">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="tape"></div>
+          <div class="feature-num">HIGHLIGHT 01 / ALLEYWAYS</div>
+          <h3>老屋巷弄與底片光影</h3>
+          <p>穿梭在國華街與神農街周邊，從又又美 photo shop 到旭峰號，每一個轉角都藏著復古又溫柔的街景細節。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="tape"></div>
+          <div class="feature-num">HIGHLIGHT 02 / LOCAL TASTE</div>
+          <h3>街邊小吃與昭和甜點</h3>
+          <p>從早晨的牛家莊、鼎富發，到午後 KADOYA 沏茶店的洋菓子與美雪冰果室，用味蕾記住台南的甜與暖。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="tape"></div>
+          <div class="feature-num">HIGHLIGHT 03 / COASTLINE</div>
+          <h3>漁光島的黃昏海風</h3>
+          <p>傍晚沿著木棧道走進漁光島沙灘，看著夕陽慢慢沉入海平面，把城市的喧囂留在身後。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 兩日行程 -->
+    <div class="itinerary">
+      <article class="day">
+        <div class="day-date">
+          DAY 01
+          <small>MEMORY 01</small>
+        </div>
+        <div class="day-info">
+          <h3>巷弄散步與海邊夕陽</h3>
+          <p class="day-route">國華街 → 又又美 photo shop → KADOYA 沏茶店 → 漁光島 → 花園夜市</p>
+          <p>從國華街的美食開始，走訪特色小店，午後前往漁光島感受海風，晚上再到花園夜市享受熱鬧的氣氛。</p>
+        </div>
+      </article>
+
+      <article class="day">
+        <div class="day-date">
+          DAY 02
+          <small>MEMORY 02</small>
+        </div>
+        <div class="day-info">
+          <h3>城市探索與特色店家</h3>
+          <p class="day-route">牛家莊 → 藍曬圖 → 旭峰號 → 鼎富發 → 美雪冰果室 → 情懷合作社 → 衝擊商店</p>
+          <p>走訪不同風格的店家與景點，用照片記錄旅程中的小細節，最後放哀居影片，為這趟旅行留下紀念。</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 台南老屋散步紀念集章卡（點擊蓋印章互動） -->
+    <section class="stamp-rally-section">
+      <div class="tape"></div>
+      <div class="stamp-header">
+        <div>
+          <div class="eyebrow">TAINAN STAMP RALLY / CLICK TO STAMP</div>
+          <h2 class="section-title" style="font-size: clamp(23px, 3.2vw, 34px);">府城散步紀念集章卡</h2>
+        </div>
+        <div class="stamp-counter-pill" id="stamp-counter">已收集印章：2 / 6</div>
+      </div>
+
+      <div class="stamp-grid">
+        <button type="button" class="stamp-slot stamped" onclick="toggleTainanStamp(this, '國華街：從早吃到晚的台南美食起點，每一口都是滿滿人情味。')">
+          <div class="stamp-circle">府城<br>美食</div>
+          <h4>國華街小吃</h4>
+          <small>STOP 01 · GUOHUA ST.</small>
+        </button>
+
+        <button type="button" class="stamp-slot stamped" onclick="toggleTainanStamp(this, '又又美 photo shop：在復古底片相機店挑一捲膠卷，把老屋光影拍進底片裡。')">
+          <div class="stamp-circle">底片<br>光影</div>
+          <h4>又又美 photo shop</h4>
+          <small>STOP 02 · FILM SHOP</small>
+        </button>
+
+        <button type="button" class="stamp-slot" onclick="toggleTainanStamp(this, 'KADOYA 沏茶店：推開木門就像走進昭和時代的洋菓子喫茶店，甜點超治癒！')">
+          <div class="stamp-circle">點擊<br>蓋章</div>
+          <h4>KADOYA 沏茶店</h4>
+          <small>STOP 03 · TEA HOUSE</small>
+        </button>
+
+        <button type="button" class="stamp-slot" onclick="toggleTainanStamp(this, '漁光島：穿過防風林走到海邊，靜靜看著夕陽把整片海染成橘金色。')">
+          <div class="stamp-circle">點擊<br>蓋章</div>
+          <h4>漁光島夕陽</h4>
+          <small>STOP 04 · YUGUANG ISLAND</small>
+        </button>
+
+        <button type="button" class="stamp-slot" onclick="toggleTainanStamp(this, '牛家莊 & 鼎富發：熱騰騰的現沖牛肉湯與豬油拌飯，是最道地的台南日常。')">
+          <div class="stamp-circle">點擊<br>蓋章</div>
+          <h4>牛家莊・鼎富發</h4>
+          <small>STOP 05 · LOCAL TASTE</small>
+        </button>
+
+        <button type="button" class="stamp-slot" onclick="toggleTainanStamp(this, '旭峰號 & 美雪冰果室：在八十年老屋前拍照，再吃一碗清涼古早味冰品。')">
+          <div class="stamp-circle">點擊<br>蓋章</div>
+          <h4>旭峰號・美雪冰果室</h4>
+          <small>STOP 06 · OLD HOUSE</small>
+        </button>
+      </div>
+
+      <div class="stamp-note-bar" id="stamp-note-bar">
+        ✦ 點選上方任一張集章卡，蓋上專屬的台南散步紀念印章！
+      </div>
+    </section>
+
+    <!-- 多格拍立得寫真牆 -->
+    <section class="photo-scrapbook">
+      <div class="scrapbook-heading">
+        <div>
+          <div class="eyebrow">PHOTO SCRAPBOOK / 01—06</div>
+          <h2 class="section-title">台南寫真拍立得牆</h2>
+        </div>
+        <div class="film-label">CLICK PHOTO TO ZOOM</div>
+      </div>
+
+      <div class="scrapbook-grid">
+        <div class="polaroid-slot" onclick="openLightbox(this.querySelector('img').src)">
+          <div class="tape"></div>
+          <div class="polaroid-img-box">
+            <img src="images/tainan_1.jpg" alt="國華街與老屋光影">
+          </div>
+          <div class="polaroid-meta">
+            <span>SNAPSHOT 01</span>
+            <p>國華街吃吃吃</p>
+          </div>
+        </div>
+
+        <div class="polaroid-slot" onclick="openLightbox(this.querySelector('img').src)">
+          <div class="tape"></div>
+          <div class="polaroid-img-box">
+            <img src="images/tainan_2.jpg" alt="又又美與復古小店">
+          </div>
+          <div class="polaroid-meta">
+            <span>SNAPSHOT 02</span>
+            <p>又又美 photo shop</p>
+          </div>
+        </div>
+
+        <div class="polaroid-slot" onclick="openLightbox(this.querySelector('img').src)">
+          <div class="tape"></div>
+          <div class="polaroid-img-box">
+            <img src="images/tainan_3.jpg" alt="漁光島日落">
+          </div>
+          <div class="polaroid-meta">
+            <span>SNAPSHOT 03</span>
+            <p>漁光島・海邊夕陽</p>
+          </div>
+        </div>
+
+        <div class="polaroid-slot" onclick="openLightbox(this.querySelector('img').src)">
+          <div class="tape"></div>
+          <div class="polaroid-img-box">
+            <img src="images/tainan_4.jpg" alt="旭峰號">
+          </div>
+          <div class="polaroid-meta">
+            <span>SNAPSHOT 04</span>
+            <p>旭峰號・午後光影</p>
+          </div>
+        </div>
+
+        <div class="polaroid-slot" onclick="openLightbox(this.querySelector('img').src)">
+          <div class="tape"></div>
+          <div class="polaroid-img-box">
+            <img src="images/tainan_5.jpg" alt="KADOYA喫茶店">
+          </div>
+          <div class="polaroid-meta">
+            <span>SNAPSHOT 05</span>
+            <p>甜點與冰果室時光</p>
+          </div>
+        </div>
+
+        <div class="polaroid-slot" onclick="openLightbox(this.querySelector('img').src)">
+          <div class="tape"></div>
+          <div class="polaroid-img-box">
+            <img src="images/tainan_6.jpg" alt="街角選物店">
+          </div>
+          <div class="polaroid-meta">
+            <span>SNAPSHOT 06</span>
+            <p>情懷合作社・紀念收藏</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底片牆 -->
+    <div class="film-section">
+      <div class="film-heading">
+        <div>
+          <div class="eyebrow">DEVELOPED MEMORIES</div>
+          <h2 class="section-title">Film Gallery</h2>
+        </div>
+        <div class="film-label">35MM / 001—003</div>
+      </div>
+
+      <div class="film-strip">
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="images/tainan_7.jpg" alt="Tainan travel photo 1">
+        </div>
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="images/tainan_8.jpg" alt="Tainan travel photo 2">
+        </div>
+        <div class="film-frame" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="images/tainan_9.jpg" alt="Tainan travel photo 3">
+        </div>
+      </div>
+    </div>
+
+    <!-- 手帳結語 -->
+    <div class="memory-note">
+      <div class="tape"></div>
+      <p>“As you stroll through the city's alleyways, time itself seems to slow down.”</p>
+      <small>NOTES FROM MY JOURNEY — TAINAN</small>
+    </div>
+
+    <!-- 回首頁功能按鈕 -->
+    <div class="back-home-wrap">
+      <a class="back-home-btn" href="index.html">← BACK TO HOME </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Sherry's Strolling Diary</span>
+  <span>MADE OF LITTLE MEMORIES.</span>
+  <span>© 2026</span>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button aria-label="關閉" onclick="closeLightbox()">×</button>
+  <img id="lightbox-image" src="" alt="旅行照片">
+</div>
+
+<script>
+const stampLabels = [
+  "府城<br>美食",
+  "底片<br>光影",
+  "昭和<br>喫茶",
+  "漁光<br>夕陽",
+  "現沖<br>牛肉湯",
+  "八十年<br>老屋"
+];
+
+function toggleTainanStamp(btn, noteText) {
+  const slots = Array.from(document.querySelectorAll(".stamp-slot"));
+  const index = slots.indexOf(btn);
+  const circle = btn.querySelector(".stamp-circle");
+  const isNowStamped = btn.classList.toggle("stamped");
+
+  circle.innerHTML = isNowStamped ? stampLabels[index] : "點擊<br>蓋章";
+
+  const stampedCount = document.querySelectorAll(".stamp-slot.stamped").length;
+  const counterEl = document.getElementById("stamp-counter");
+  const noteBar = document.getElementById("stamp-note-bar");
+
+  if (stampedCount === slots.length) {
+    counterEl.textContent = `已收集印章：${stampedCount} / ${slots.length} ★ 集章完成`;
+    noteBar.textContent = `🎉 恭喜集滿全部 6 枚台南散步印章！${noteText}`;
+  } else {
+    counterEl.textContent = `已收集印章：${stampedCount} / ${slots.length}`;
+    noteBar.textContent = isNowStamped
+      ? `✦ ${noteText}`
+      : "✦ 已取消該枚印章，隨時可以再點選蓋章！";
+  }
+}
+
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("show");
+}
+
+function openLightbox(src) {
+  document.getElementById("lightbox-image").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLightbox();
+});
+</script>
+
+</body>
+</html>
